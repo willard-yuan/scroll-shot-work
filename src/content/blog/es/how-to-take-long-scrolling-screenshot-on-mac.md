@@ -1,8 +1,9 @@
 ---
-title: "Cómo hacer una captura de pantalla larga y de desplazamiento en Mac en 2026 (Guía completa)"
-description: "macOS no tiene captura de pantalla de desplazamiento nativa. Esta guía 2026 explica por qué, compara GoFullPage, Shottr, CleanShot X, Xnapper, screensnap y ScrollShot, y muestra cómo capturar cualquier ventana gratis con ScrollShot para Mac."
+title: "Cómo hacer una captura de pantalla larga en Mac"
+seoTitle: "Captura larga en Mac para páginas web y apps"
+description: "Haz una captura de página completa en Firefox o Chrome, o usa una app de captura con desplazamiento para guardar un chat de Slack o un PDF en Vista previa."
 date: "2026-08-05"
-updated: "2026-11-28"
+updated: "2026-12-01"
 category: "Guía"
 author: "Equipo de ScrollShot"
 tags: ["Captura de pantalla larga Mac", "Captura de desplazamiento Mac", "Captura de scroll Mac", "ScrollShot para Mac", "Herramienta de captura macOS", "Desplazar y unir"]
@@ -25,13 +26,14 @@ faq:
     answer: "PNG para calidad y transparencia; JPG si el tamaño importa y no necesitas transparencia; PDF solo si necesitas texto consultable."
 ---
 
-Déjame ahorrarte los 20 minutos que yo perdí la primera vez.
+Para hacer **una captura de pantalla larga en Mac**, fíjate en dónde está abierto el contenido. Si quieres guardar un artículo de arriba abajo, usa la captura de página completa del navegador. Si quieres guardar un hilo de Slack en su app de escritorio, usa una herramienta de captura con desplazamiento.
 
-Tenía un hilo de Slack de 4.000 píxeles que enviar a un desarrollador. Pulsé `Cmd + Shift + 4`, arrastré un cuadro y obtuve… una pantalla. El resto de la conversación quedaba debajo, y macOS lo ignoró alegremente. **No existe forma nativa de hacer una captura de pantalla de desplazamiento en Mac** — ni en `Cmd + Shift + 4`, ni en la app de Captura, ni en Vista previa. Si viniste buscando un atajo oculto de Apple, te lo digo claro: no existe. Windows lo tiene en la Herramienta de recorte. iPhone lo tiene. Android lo tiene. macOS, en 2026, todavía no lo trae.
+- **Para capturar una página web completa**, en Firefox haz clic derecho en una zona vacía de la página, abre la herramienta de capturas y elige guardar la página completa. En Chrome, una extensión como GoFullPage hace la captura de la pestaña. Estas herramientas trabajan sobre la página abierta en el navegador. [Guía de capturas de Firefox](https://support.mozilla.org/es/kb/firefox-screenshots).
+- **Para hacer una captura con desplazamiento en una app**, selecciona el área que quieres guardar, como la columna de mensajes de Slack o un PDF abierto en Vista previa. Una herramienta como ScrollShot reúne los tramos que aparecen al desplazarte y los une en una imagen. [Ver los pasos en ScrollShot para Mac](#paso-a-paso-hacer-una-captura-larga-con-scrollshot-para-mac).
 
-La buena noticia: se resuelve por completo, y tienes más opciones de las que admiten la mayoría de blogs de « Top 8 ». Esta guía va más allá de la superficie. Te explico *por qué* el Mac no puede hacerlo de forma nativa, qué ocurre realmente cuando una app « desplaza y une », y qué herramienta encaja en qué tarea — incluida la que uso a diario, **[ScrollShot para Mac](#paso-a-paso-hacer-una-captura-larga-con-scrollshot-para-mac)** (gratis y la única opción que hace todo el trabajo en una sola app).
+Si buscabas una **captura de pantalla completa en Mac** para guardar lo que ves en el monitor, pulsa `Cmd + Mayús + 3`. El atajo captura la pantalla visible. Para incluir el contenido que aparece más abajo al desplazarte, elige uno de los métodos anteriores. [Atajos de captura del Mac](https://support.apple.com/es-es/102646).
 
-Si la conversación que quieres guardar está en el iPhone, consulta la [guía de ScrollShot para iOS](/es/blog/por-que-elegir-scrollshot-capturas-largas-ios/), que explica la grabación y la unión de capturas en el móvil. Los pasos de este artículo son para Mac.
+Para una conversación que tienes abierta en el iPhone, los pasos de grabación y unión están en la [guía de ScrollShot para iOS](/es/blog/por-que-elegir-scrollshot-capturas-largas-ios/).
 
 ![Antes/Después: una captura Mac normal (una pantalla) junto a una captura ScrollShot de 765 × 4091 px del mismo contenido](/how-to-take-long-scrolling-screenshot-on-mac-2026/hero-long-screenshot-mac-before-after.webp)
 

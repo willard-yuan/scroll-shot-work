@@ -1,8 +1,9 @@
 ---
-title: "Lange Bildschirmfotos auf dem Mac aufnehmen: Die komplette 2026-Anleitung für Scroll-Screenshots"
-description: "macOS kann keine scrollenden Bildschirmfotos nativ. Diese 2026-Anleitung erklärt warum, vergleicht GoFullPage, Shottr, CleanShot X, Xnapper, screensnap und ScrollShot und zeigt, wie du mit ScrollShot für Mac jedes Fenster kostenlos einfängst."
+title: "So machst du einen Scroll-Screenshot auf dem Mac"
+seoTitle: "Scroll-Screenshot auf dem Mac für Webseiten und Apps"
+description: "Erfasse eine ganze Webseite in Firefox oder Chrome. Für einen Slack-Chat oder ein PDF in der Vorschau zeigt dir die Anleitung die Aufnahme beim Scrollen."
 date: "2026-08-05"
-updated: "2026-11-28"
+updated: "2026-12-01"
 category: "Anleitung"
 author: "ScrollShot Team"
 tags: ["Langes Bildschirmfoto Mac", "Scroll-Screenshot Mac", "Bildschirmfoto scrollen Mac", "ScrollShot für Mac", "macOS Screenshot-Tool", "Scrollen und Zusammensetzen"]
@@ -25,13 +26,14 @@ faq:
     answer: "PNG für Qualität und Transparenz; JPG wenn die Dateigröße wichtig ist und du keine Transparenz brauchst; PDF nur wenn du durchsuchbaren Text benötigst."
 ---
 
-Lass mich dir die 20 Minuten ersparen, die ich beim ersten Mal vergeudet habe.
+Für einen **Scroll-Screenshot auf dem Mac** kommt es darauf an, wo der Inhalt geöffnet ist. Einen langen Artikel kannst du direkt im Browser als ganze Seite speichern. Für einen Chat in der Slack-App brauchst du ein Screenshot-Tool, das beim Scrollen mehrere Ausschnitte erfasst und zusammenfügt.
 
-Ich hatte einen 4.000 Pixel langen Slack-Thread, den ich an einen Entwickler senden wollte. Ich drückte `Cmd + Shift + 4`, zog ein Rechteck auf — und bekam … einen Bildschirm. Der Rest der Unterhaltung war unterhalb des sichtbaren Bereichs, und macOS hat ihn fröhlich ignoriert. Es gibt **keine native Möglichkeit, auf dem Mac ein scrollendes Bildschirmfoto zu machen** — weder in `Cmd + Shift + 4`, noch in der Screenshot-App, noch in der Vorschau. Wenn du hier hoffst, einen versteckten Apple-Shortcut zu finden: ich sage es dir direkt — es gibt ihn nicht. Windows hat ihn im Snipping Tool. iPhone hat ihn. Android hat ihn. macOS, im Jahr 2026, bringt ihn immer noch nicht mit.
+- **Screenshot der ganzen Webseite.** Klicke in Firefox mit der rechten Maustaste auf eine freie Stelle und wähle **Bildschirmfoto aufnehmen** und dann **Gesamte Seite speichern**. In Chrome geht das zum Beispiel mit der Erweiterung GoFullPage. Die Aufnahme bleibt auf die geöffnete Webseite beschränkt. [Anleitung für Firefox](https://support.mozilla.org/de/kb/firefox-screenshots).
+- **Screenshot beim Scrollen in einer App.** Markiere in einem Tool wie ScrollShot den gewünschten Bereich, etwa die Nachrichten in Slack oder ein PDF in der Vorschau. Scrolle durch den Inhalt, während das Tool die sichtbaren Abschnitte aufnimmt und zu einem langen Bild zusammensetzt. [Zur Anleitung für ScrollShot auf dem Mac](#schritt-für-schritt-ein-langes-bildschirmfoto-mit-scrollshot-für-mac-machen).
 
-Die gute Nachricht: Es lässt sich vollständig lösen, und du hast mehr Optionen, als die meisten „Top-8-Listen"-Blogs zugeben. Dieser Leitfaden geht über die Oberfläche hinaus. Ich erkläre dir, *warum* der Mac das nativ nicht kann, was tatsächlich passiert, wenn eine App „scrollt und zusammensetzt", und welches Werkzeug für welchen Job passt — inklusive dem, das ich jetzt täglich nutze, **[ScrollShot für Mac](#schritt-für-schritt-ein-langes-bildschirmfoto-mit-scrollshot-für-mac-machen)** (kostenlos und die einzige Option, die den ganzen Job in einer App erledigt).
+Wenn du einfach **den ganzen sichtbaren Bildschirm** fotografieren möchtest, drücke `⌘ + Umschalt + 3`. Die Tastenkombination nimmt den aktuellen Bildschirminhalt auf. Für Inhalte unterhalb des sichtbaren Ausschnitts brauchst du eine der beiden Methoden oben. [Mac-Tastenkürzel für Bildschirmfotos](https://support.apple.com/de-de/102646).
 
-Möchtest du stattdessen einen Chat auf dem iPhone sichern, beschreibt unsere [ScrollShot-Übersicht für iOS](/de/blog/warum-scrollshot-ios-lange-screenshots/) die Aufnahme und das Zusammenfügen auf dem Handy. Die folgenden Schritte gelten für den Mac.
+Wenn der Chat auf deinem iPhone geöffnet ist, findest du die Schritte zur Aufnahme und zum Zusammenfügen in der [ScrollShot-Übersicht für iOS](/de/blog/warum-scrollshot-ios-lange-screenshots/).
 
 ![Vorher/Nachher: ein normales Mac-Bildschirmfoto (ein Bildschirm) neben einer ScrollShot-Aufnahme (765 × 4091 px) desselben Inhalts](/how-to-take-long-scrolling-screenshot-on-mac-2026/hero-long-screenshot-mac-before-after.webp)
 
