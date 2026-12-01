@@ -2,7 +2,7 @@
 title: "Perché scegliere ScrollShot? La soluzione definitiva per screenshot lunghi e fluidi su iOS"
 description: "Una storia di prodotto su come ScrollShot trasforma registrazioni schermo e screenshot in immagini lunghe, pulite, private e di alta qualità su iPhone."
 date: "2026-05-11"
-updated: "2026-11-28"
+updated: "2026-12-01"
 category: "Storia del prodotto"
 author: "Team ScrollShot"
 tags: ["ScrollShot", "screenshot lunghi su iOS", "registrazione schermo", "storia del prodotto"]
@@ -54,6 +54,8 @@ Quando risali una chat dai messaggi recenti a quelli più vecchi, la registrazio
 Se hai già più screenshot, ScrollShot supporta anche l’unione manuale in ordine. Seleziona le immagini nella sequenza desiderata: la prima diventa la parte superiore dello screenshot lungo finale.
 
 L’unione manuale è utile per registri di transazioni, pagine con sovrapposizione parziale, screenshot raccolti nel tempo e qualsiasi flusso in cui l’ordine preciso conta davvero.
+
+Per una pagina web può bastare Safari, mentre per due o tre schermate già scattate puoi usare Comandi Rapidi. La [guida agli screenshot lunghi su iPhone](/it/blog/come-fare-uno-screenshot-lungo-su-iphone/) mostra i passaggi di entrambe le opzioni e della cattura da registrazione.
 
 ## Perché può essere la scelta migliore
 

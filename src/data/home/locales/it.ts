@@ -4,6 +4,7 @@ export const itHomeLocale = {
 	lang: 'it',
 	ogLocale: 'it_IT',
 	url: itUrl,
+	lastModified: '2026-12-01',
 	alternateLinks: alternates,
 	appStoreUrl: appStoreUrls.it,
 	site,
@@ -174,10 +175,10 @@ export const itHomeLocale = {
 		},
 		{
 			title: 'Pagine web, articoli e tutorial',
-			text: 'Salva pagine web lunghe, post di blog, documentazione di prodotto e guide passo passo come una lunga immagine leggibile.',
+			text: 'Vuoi salvare una pagina web intera o unire più schermate? La guida per iPhone ti aiuta a scegliere tra Safari, Comandi Rapidi e ScrollShot.',
 			image: localeAssets.it.trim,
 			className: 'web-scene',
-			cta: { label: 'Vedi le funzioni', href: '#features' },
+			cta: { label: 'Come fare uno screenshot lungo su iPhone', href: '/it/blog/come-fare-uno-screenshot-lungo-su-iphone/' },
 		},
 		{
 			title: 'Temi, lingue e condivisione',

@@ -3,7 +3,7 @@ title: "Come Fare uno Screenshot Lungo (a Scorrimento) su Mac nel 2026: Guida Co
 seoTitle: "Screenshot lungo su Mac: guida 2026"
 description: "macOS non ha uno screenshot a scorrimento nativo. Questa guida 2026 spiega il perché, confronta GoFullPage, Shottr, CleanShot X, Xnapper, screensnap e ScrollShot, e mostra come catturare qualsiasi finestra gratis con ScrollShot per Mac."
 date: "2026-08-05"
-updated: "2026-11-28"
+updated: "2026-12-01"
 category: "Guida"
 author: "Team ScrollShot"
 tags: ["screenshot lungo su Mac", "screenshot a scorrimento Mac", "cattura schermo scorrevole Mac", "ScrollShot per Mac", "strumento screenshot macOS", "scroll and stitch"]
@@ -32,7 +32,7 @@ Avevo un thread Slack di 4.000 pixel da mandare a uno sviluppatore. Ho premuto `
 
 La buona notizia: è completamente risolvibile, e hai più opzioni di quante ammettano la maggior parte dei blog "classifica dei 10 migliori". Questa guida va oltre la superficie. Spiego *perché* il Mac non può farlo in modo nativo, cosa succede davvero quando un'app "scorre e cucisce", e quale strumento è adatto a quale lavoro — incluso quello che uso ogni giorno, **[ScrollShot per Mac](#passo-dopo-passo-fai-uno-screenshot-lungo-con-scrollshot-per-mac)** (gratuito, e l'unica opzione che fa tutto il lavoro in un'unica app).
 
-Se la conversazione da salvare è sull’iPhone, consulta la [panoramica di ScrollShot per iOS](/it/blog/perche-scegliere-scrollshot-screenshot-lunghi-ios/), che descrive la registrazione e l’unione delle schermate sul telefono. I passaggi qui sotto riguardano il Mac.
+Se la pagina o la conversazione da salvare è sul telefono, la [guida agli screenshot lunghi su iPhone](/it/blog/come-fare-uno-screenshot-lungo-su-iphone/) spiega come usare Safari, unire più schermate o partire da una registrazione. I passaggi di questa guida riguardano il Mac.
 
 ![Prima vs Dopo: una normale schermata del Mac accanto a una cattura a scorrimento ScrollShot di 765 × 4091 px dello stesso contenuto](/how-to-take-long-scrolling-screenshot-on-mac-2026/hero-long-screenshot-mac-before-after.webp)
 
