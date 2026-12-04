@@ -21,13 +21,16 @@ interface Props {
 
 const { icon, links, appStoreUrl, brandHref, labels, languageSwitcher, switcherLabels } = Astro.props;
 const defaultSwitcherLabels = { triggerAria: 'Change language', menuAria: 'Choose language' };
+const navLinks = links.some(link => link.href === '/stitch/')
+	? links
+	: [...links, { href: '/stitch/', label: 'Online Stitcher', current: false }];
 ---
 
 <header class="nav-wrap">
 	<nav class="nav" aria-label={labels.navAria}>
 		<BrandMark icon={icon} href={brandHref} ariaLabel={labels.brandHome} />
 		<div class="nav-links" aria-label={labels.linksAria}>
-			{links.map((link) => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}
+			{navLinks.map((link) => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}
 		</div>
 		<div class="nav-actions">
 			{
@@ -55,7 +58,7 @@ const defaultSwitcherLabels = { triggerAria: 'Change language', menuAria: 'Choos
 	</nav>
 	<div class="mobile-menu" id="mobile-nav-menu" hidden>
 		<div class="mobile-menu-panel" aria-label={labels.linksAria}>
-			{links.map((link) => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}
+			{navLinks.map((link) => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}
 			{
 				languageSwitcher && languageSwitcher.length > 1 && (
 					<LanguageSwitcher

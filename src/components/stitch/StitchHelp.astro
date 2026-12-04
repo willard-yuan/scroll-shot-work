@@ -1,0 +1,180 @@
+---
+interface Props {
+  appStoreUrl: string;
+  appIcon: string;
+}
+const { appStoreUrl, appIcon } = Astro.props;
+const steps = [
+  {
+    title: 'Give your screenshots a reading order.',
+    text: 'Add captures from one conversation or page, then arrange them from top to bottom. Keep the screen proportions and zoom consistent, with some recognizable content shared between neighboring images.',
+    hint: 'Use the arrow buttons or drag the thumbnails to reorder.',
+  },
+  {
+    title: 'Let ScrollShot match, then take a closer look.',
+    text: 'Select Stitch Screenshots to find the overlapping content. Use Review joins to inspect uncertain matches, or select any join in the preview to adjust the overlap and choose which image supplies the pixels at the connection.',
+    hint: 'Reset Join brings you back to the automatic result.',
+  },
+  {
+    title: 'Choose a file that fits the next step.',
+    text: 'Download a PNG for crisp text, or choose JPG in Export options for a smaller file. You can set an output width or a target file size. After changing settings, select Update Export and check the resulting dimensions before downloading.',
+    hint: 'Keep the page open until you have saved your image.',
+  },
+];
+const uses = [
+  { tag: 'SUPPORT & OPERATIONS', title: 'Hand over the whole conversation.', text: 'Bring a customer question, the replies, and the resolution into one readable image. Give the next person the context without a stack of attachments.' },
+  { tag: 'READING & RESEARCH', title: 'Keep the details worth revisiting.', text: 'Save a continuous passage from an article, tutorial, or reference page. Useful when the source app offers individual screenshots but no full-page capture.' },
+  { tag: 'DESIGN & QA', title: 'Show where the issue sits.', text: 'Combine captures of a long interface to show a layout problem in context. Share the surrounding sections with a designer or developer before adding notes in your usual review tool.' },
+];
+const faqs = [
+  {
+    question: 'Can I combine screenshots from chats, websites, and desktop apps?',
+    answer: 'Yes. Each set should show consecutive parts of the same conversation or page. Phone and desktop captures both work, provided the images in a set have matching screen proportions and consistent content scale. Avoid mixing cropped images, different zoom levels, or unrelated screens in one stitch.',
+  },
+  {
+    question: 'Does the online stitcher require payment or an account?',
+    answer: 'No. This browser tool includes automatic overlap detection, manual join adjustments, and PNG or JPG downloads for free, without creating an account. The separate ScrollShot iPhone app has its own Free and Pro features.',
+  },
+  {
+    question: 'What happens to private messages in my screenshots?',
+    answer: 'The stitcher reads and processes your selected files locally in your browser; it does not upload them for stitching. Check the finished image for names, account details, or other sensitive content before sharing it. This page does not automatically redact information.',
+  },
+  {
+    question: 'Why does a join say “Needs Review” or “No Overlap Found”?',
+    answer: '“Needs Review” means the match is uncertain. “No Overlap Found” means the images were connected without a detected overlap. Check their order, inspect the join, and adjust it if the same content appears twice. If you skipped part of the page while capturing, add a screenshot covering that gap—the tool cannot recreate content that was never captured.',
+  },
+  {
+    question: 'Can I fix a repeated navigation bar or a cut-off line of text?',
+    answer: 'The automatic process attempts to identify fixed top and bottom interface areas. If a join still looks wrong, select it and adjust Overlap or switch between Upper image and Lower image. Advanced adjustments let you shift the join, trim the lower image’s top, or trim the upper image’s bottom. Check the local preview and select Done to apply your changes.',
+  },
+  {
+    question: 'Will the downloaded image keep its original resolution?',
+    answer: 'By default, the requested output width comes from the first screenshot. Very long images may be reduced to fit browser canvas or memory limits. Setting a target file size can also reduce dimensions; JPG may additionally use lower quality. The page shows the actual output dimensions and any reduction, and tells you if the target file size could not be met.',
+  },
+  {
+    question: 'How many images can I add, and which files work?',
+    answer: 'You can select up to 40 images totaling 150 MB. PNG and JPG are good starting points; other image formats depend on your browser’s decoding support. An unreadable image or a screenshot with different proportions is flagged in the list so you can replace or remove it. For a large set, try smaller batches if your device struggles.',
+  },
+  {
+    question: 'Can this page stitch a screen recording or export a PDF?',
+    answer: 'This page takes still screenshots and exports PNG or JPG. For an iPhone workflow based on a scrolling screen recording, use the ScrollShot app. Automatic recording stitching is a Pro feature in the app, which also supports sharing results as PDFs.',
+  },
+];
+---
+<div class="stitch-help">
+  <section class="help-guide" aria-labelledby="stitch-guide-heading">
+    <div class="help-heading">
+      <p class="help-kicker">FROM CAPTURES TO CONTEXT</p>
+      <h2 class="help-title" id="stitch-guide-heading">A complete view,<br />in three steps.</h2>
+      <p class="help-lead">A little overlap is all you need to get started. You stay in control of the order, the joins, and the final file.</p>
+      <a class="help-link" href="#workspace">Back to the stitcher <span aria-hidden="true">↑</span></a>
+    </div>
+    <ol class="guide-steps">
+      {steps.map((step, index) => (
+        <li>
+          <span class="guide-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div><h3>{step.title}</h3><p>{step.text}</p><p class="guide-hint">{step.hint}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="help-use-cases" aria-labelledby="stitch-use-heading">
+    <div class="use-heading"><p class="help-kicker">MADE FOR EVERYDAY HANDOFFS</p><h2 class="help-title" id="stitch-use-heading">One image. All the context.</h2></div>
+    <div class="use-grid">
+      {uses.map(use => (
+        <article class="use-card"><p class="use-tag">{use.tag}</p><h3>{use.title}</h3><p>{use.text}</p></article>
+      ))}
+    </div>
+  </section>
+
+  <aside class="app-invitation" aria-labelledby="stitch-app-heading">
+    <img src={appIcon} width="52" height="52" alt="" loading="lazy" />
+    <div class="app-invitation-copy"><p class="help-kicker">SCROLLSHOT FOR IPHONE</p><h2 class="app-invitation-title" id="stitch-app-heading">Prefer to record one scroll?</h2><p>Turn a scrolling screen recording into a long image with ScrollShot Pro. The iPhone app also lets you share your result as a PDF.</p></div>
+    <a class="app-invitation-link" href={appStoreUrl} target="_blank" rel="noopener noreferrer">Explore the iPhone app <span aria-hidden="true">↗</span></a>
+  </aside>
+
+  <section class="help-faq" aria-labelledby="stitch-faq-heading">
+    <div class="help-heading"><p class="help-kicker">BEFORE YOU SAVE</p><h2 class="help-title" id="stitch-faq-heading">Questions about<br />screenshot stitching.</h2><p class="help-lead">From choosing the right captures to understanding your export, here’s what to expect.</p></div>
+    <div class="help-faq-list">
+      {faqs.map((faq, index) => (
+        <details class="help-faq-item" open={index === 0}>
+          <summary><svg class="faq-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg><span>{faq.question}</span></summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</div>
+
+<style>
+  .stitch-help { padding: 60px 0 64px; }
+  .stitch-help [id] { scroll-margin-top: 88px; }
+  .help-guide, .help-faq { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.7fr); gap: 64px; }
+  .help-heading { min-width: 0; }
+  .help-kicker { margin: 0 0 14px; color: var(--mint); font-size: .6875rem; font-weight: 650; letter-spacing: .1em; line-height: 1.5; }
+  .stitch-help .help-title { margin: 0; font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+  .help-lead { margin: 18px 0 0; max-width: 35ch; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
+  .help-link { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; margin-top: 18px; color: var(--mint); font-size: .875rem; font-weight: 600; }
+  .help-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .guide-steps { list-style: none; margin: 0; padding: 0; }
+  .guide-steps li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 18px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .guide-steps li:first-child { padding-top: 0; border-top: 0; }
+  .guide-steps li:last-child { padding-bottom: 0; }
+  .guide-number { display: grid; place-items: center; align-self: start; min-height: 36px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--mint); font-size: .75rem; font-variant-numeric: tabular-nums; }
+  .guide-steps h3 { margin: 4px 0 10px; font-family: var(--sans); font-size: 1.0625rem; font-weight: 650; line-height: 1.4; }
+  .guide-steps p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.7; max-width: 68ch; }
+  .guide-steps .guide-hint { margin-top: 12px; padding-left: 12px; border-left: 2px solid rgba(104, 217, 139, .3); font-size: .8125rem; color: #c8c2b8; }
+  .help-use-cases { margin-top: 60px; padding-top: 42px; border-top: 1px solid var(--line); }
+  .use-heading { margin-bottom: 26px; }
+  .use-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .use-card { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .use-card .use-tag { margin: 0 0 18px; color: var(--mint); font-size: .625rem; font-weight: 600; letter-spacing: .08em; }
+  .use-card h3 { margin: 0 0 12px; max-width: 22ch; font-family: var(--serif); font-size: 1.3125rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  .use-card p { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.7; }
+  .app-invitation { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 24px; align-items: center; margin: 36px 0 60px; padding: 28px; border: 1px solid var(--line-strong); border-radius: 12px; background: linear-gradient(115deg, rgba(104, 217, 139, .06), transparent 70%), var(--panel); }
+  .app-invitation img { border-radius: 12px; }
+  .app-invitation .help-kicker { margin-bottom: 8px; }
+  .stitch-help .app-invitation-title { margin: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+  .app-invitation-copy > p:last-child { max-width: 64ch; margin: 10px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.65; }
+  .app-invitation-link { display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 13px 18px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: .8125rem; font-weight: 650; line-height: 1.4; }
+  .app-invitation-link:hover { background: var(--paper); }
+  .help-faq { padding-top: 42px; border-top: 1px solid var(--line); }
+  .help-faq-list { display: grid; align-content: start; gap: 10px; }
+  .help-faq-item { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+  .help-faq-item[open] { border-color: rgba(104, 217, 139, .24); }
+  .help-faq-item summary { display: flex; align-items: baseline; gap: 12px; padding: 20px; list-style: none; cursor: pointer; font-size: .9375rem; font-weight: 600; line-height: 1.5; }
+  .help-faq-item summary::-webkit-details-marker { display: none; }
+  .help-faq-item summary:hover { color: var(--mint); }
+  .help-faq-item summary:focus-visible { outline-offset: -4px; border-radius: 8px; }
+  .faq-chevron { flex-shrink: 0; align-self: start; margin-top: 3px; color: var(--muted); }
+  .help-faq-item[open] .faq-chevron { transform: rotate(90deg); color: var(--mint); }
+  .help-faq-item > p { margin: 0; padding: 0 20px 22px 48px; max-width: 76ch; color: var(--muted); font-size: .875rem; line-height: 1.75; }
+  @media (max-width: 1000px) {
+    .help-guide, .help-faq { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .help-lead { max-width: 65ch; }
+    .help-title br { display: none; }
+    .app-invitation { grid-template-columns: 52px minmax(0, 1fr); }
+    .app-invitation-link { grid-column: 2; justify-self: start; }
+  }
+  @media (max-width: 680px) {
+    .stitch-help { padding: 38px 0 42px; }
+    .stitch-help .help-title { font-size: 1.625rem; }
+    .guide-steps li { gap: 12px; grid-template-columns: 30px minmax(0, 1fr); }
+    .guide-number { min-height: 30px; border-radius: 8px; }
+    .guide-steps h3 { font-size: 1rem; margin-top: 2px; }
+    .guide-steps p { font-size: .875rem; }
+    .help-use-cases { margin-top: 36px; padding-top: 30px; }
+    .use-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .use-card { padding: 20px; }
+    .use-card h3 { max-width: none; }
+    .use-card .use-tag { margin-bottom: 12px; }
+    .app-invitation { margin: 24px 0 36px; padding: 20px; gap: 16px; grid-template-columns: 40px minmax(0, 1fr); }
+    .app-invitation img { width: 40px; height: 40px; border-radius: 10px; }
+    .app-invitation-link { grid-column: 1 / -1; justify-self: stretch; }
+    .stitch-help .app-invitation-title { font-size: 1.25rem; }
+    .help-faq { padding-top: 30px; }
+    .help-faq-item summary { padding: 18px 16px; font-size: .875rem; }
+    .help-faq-item > p { padding: 0 16px 20px 44px; }
+  }
+</style>

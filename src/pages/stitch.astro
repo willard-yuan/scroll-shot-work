@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/home/SiteNav.astro';
+import SiteFooter from '../components/home/SiteFooter.astro';
+import StitchHelp from '../components/stitch/StitchHelp.astro';
+import { homeLocales } from '../data/home';
+import '../styles/home.css';
+import '../styles/stitch.css';
+const home = homeLocales.en;
+const pageTitle = 'Stitch Screenshots Together Online Free';
+const pageDescription = 'Stitch overlapping screenshots into one long image for free. Auto-detect overlap, fine-tune joins, and download PNG or JPG. Images stay in your browser.';
+const navLinks = home.navLinks.map(link => ({
+  ...link,
+  href: link.href.startsWith('/') ? link.href : `/${link.href}`,
+}));
+navLinks.push({ href: '/stitch/', label: 'Online Stitcher' });
+---
+<Layout title={`${pageTitle} | ScrollShot`} description={pageDescription} canonical="https://scrollshot.work/stitch/" toolPage={true}>
+  <div class="site-shell">
+    <SiteNav icon={home.assets.appIcon} links={navLinks.map(link => ({ ...link, current: link.href === '/stitch/' }))} appStoreUrl={home.appStoreUrl} brandHref="/" labels={home.navLabels} />
+  <div class="stitch-app">
+    <a class="skip-link" href="#workspace">Skip to stitcher</a>
+    <main>
+      <section class="tool-intro" aria-labelledby="page-title">
+        <div class="intro-text">
+          <p class="eyebrow">Free online tool</p>
+          <h1 id="page-title"><span>Stitch Screenshots Together</span>{' '}<span class="intro-accent">Online Free</span></h1>
+          <p class="intro-copy">{pageDescription}</p>
+        </div>
+        <aside class="privacy-note" aria-label="Image privacy">
+          <span class="privacy-icon" aria-hidden="true"><svg class="lock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></svg></span>
+          <div class="privacy-text"><strong>Your images stay yours.</strong><p>Processed on your device,<br />right in your browser.</p></div>
+          <ul class="privacy-benefits" aria-label="Privacy benefits"><li>No uploads</li><li>No sign-up</li></ul>
+        </aside>
+      </section>
+      <div class="steps" aria-label="How it works"><span><b>01</b> Add & arrange</span><i></i><span><b>02</b> Stitch & fine-tune</span><i></i><span><b>03</b> Download PNG / JPG</span></div>
+      <section id="workspace" class="workspace" aria-label="Screenshot stitcher">
+        <aside class="source-panel">
+          <div class="panel-heading"><h2>Screenshots <span id="file-count">0</span></h2><button id="toggle-sources" class="text-button mobile-only" aria-controls="file-list" aria-expanded="true" hidden>Hide list</button><button id="clear" class="text-button" disabled>Clear all</button></div>
+          <p class="panel-hint">Arrange from top to bottom.</p>
+          <div id="dropzone" class="dropzone">
+            <span class="add-icon" aria-hidden="true">＋</span><strong>Drop screenshots here</strong><span>or choose from your device</span>
+            <button id="add" class="button secondary">Add Screenshots</button>
+            <input id="files" class="visually-hidden" tabindex="-1" type="file" accept="image/*" multiple aria-label="Choose screenshots" />
+            <small>PNG, JPG & browser-supported images</small>
+          </div>
+          <div id="order-tools" class="order-tools" hidden><button id="reverse" class="text-button">↕ Reverse order</button><button id="sort" class="text-button">Sort by file date</button></div>
+          <ol id="file-list" class="file-list"></ol>
+          <div id="undo-bar" class="undo-bar" hidden><span>Screenshot removed.</span><button id="undo" class="text-button">Undo</button></div>
+          <button id="add-more" class="add-more" hidden>＋ Add More</button>
+          <div class="source-bottom"><p id="input-hint">Use overlapping screenshots from the same page, with the same screen proportions.</p><button id="stitch" class="button primary" disabled>Stitch Screenshots <span aria-hidden="true">↗</span></button><button id="example" class="example-button">Just exploring? <u>Try an example</u></button></div>
+        </aside>
+        <div class="preview-panel">
+          <div class="preview-toolbar"><h2>Preview <span id="preview-state" class="muted">Your canvas awaits</span></h2><div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out" disabled>−</button><button id="fit" disabled>Fit width</button><button id="actual" disabled>100%</button><button id="zoom-in" aria-label="Zoom in" disabled>＋</button></div></div>
+          <div id="preview-viewport" class="preview-viewport" tabindex="0" aria-label="Scrollable stitched image preview">
+            <div id="empty-preview" class="empty-preview"><div class="paper-stack" aria-hidden="true"><div class="sample-card card-back"><span></span><span></span><span></span></div><div class="sample-card card-front"><b></b><span></span><span></span><span></span><div class="sample-picture"></div><span></span><span></span></div><span class="join-dot">↕</span></div><h3>Turn screenshots into one long image.</h3><p>Add overlapping screenshots. We’ll detect the overlap<br />automatically so you can review and fine-tune the joins.</p><span class="empty-caption">FREE TO USE. PROCESSED IN YOUR BROWSER.</span></div>
+            <div id="image-stage" class="image-stage" hidden><img id="result-image" alt="Your stitched long screenshot" /><div id="join-markers"></div></div>
+          </div>
+          <div id="review-bar" class="review-bar" hidden><span id="review-summary"></span><button id="review" class="text-button">Review joins →</button></div>
+          <div class="export-bar"><div><p id="result-meta">Download your stitched image as PNG or JPG.</p><p id="result-note" class="result-note"></p></div><div class="export-actions"><button id="share" class="button secondary" hidden>Share</button><a id="download" class="button primary" download="scrollshot.png" hidden>Download PNG ↓</a><button id="export" class="button primary" disabled>Download PNG ↓</button></div></div>
+        </div>
+      </section>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <div id="progress-box" class="progress-box" hidden><div><span id="progress-label">Preparing screenshots…</span><button id="cancel" class="text-button">Cancel</button></div><progress id="progress" aria-labelledby="progress-label"></progress></div>
+      <details class="export-options"><summary>Export options <span>PNG by default · Tune it to your needs</span></summary><div class="options-grid"><label>File format<select id="format"><option value="png">PNG — crisp text</option><option value="jpeg">JPG — smaller file</option></select></label><label>Output width (px)<input id="width" type="number" min="1" max="32767" step="1" placeholder="Original width" /><small>Leave blank to use the first screenshot’s width.</small></label><label>Target size (MB)<input id="max-size" type="number" min="0" max="1000" step="0.1" placeholder="No limit" /><small>Optional. May reduce quality or dimensions.</small></label><label id="quality-field" hidden>JPG quality <output id="quality-value">95%</output><input id="quality" type="range" min="50" max="100" value="95" /></label></div></details>
+      <StitchHelp appStoreUrl={home.appStoreUrl} appIcon={home.assets.appIcon} />
+      <noscript><p class="feedback">Please enable JavaScript to process screenshots in your browser.</p></noscript>
+    </main>
+    <dialog id="join-dialog" class="join-dialog" aria-labelledby="join-title"><div class="dialog-head"><div><p class="eyebrow">THE FINISHING TOUCH</p><h2 id="join-title">Fine-tune join</h2></div><button id="close-join" class="icon-button" aria-label="Cancel join edits">×</button></div><p id="join-status" class="panel-hint"></p><div class="join-canvas-wrap"><canvas id="join-canvas" width="720" height="300" aria-label="Magnified preview of the selected join"></canvas><span class="seam-guide" aria-hidden="true"></span></div><p class="canvas-caption">The dashed line marks the join. It won’t appear in your download.</p><label class="slider-label" for="overlap">Overlap <output id="overlap-value"></output></label><input id="overlap" type="range" min="0" max="1000" step="0.1" /><div class="fine-controls"><span>Fine adjust</span><button id="nudge-up" class="button secondary">−1 px</button><button id="nudge-down" class="button secondary">+1 px</button></div><fieldset class="direction"><legend>At the join, prefer pixels from</legend><label><input type="radio" name="direction" value="under" /><span>Upper image</span></label><label><input type="radio" name="direction" value="over" checked /><span>Lower image</span></label></fieldset><details class="advanced"><summary>Advanced adjustments</summary><div class="options-grid"><label>Join shift (px)<input id="seam-shift" type="number" step="1" /></label><label>Lower image top trim (px)<input id="top-trim" type="number" min="0" step="1" /></label><label>Upper image bottom trim (px)<input id="bottom-trim" type="number" min="0" step="1" /></label></div></details><p id="join-error" role="status" class="result-note"></p><div class="dialog-actions"><button id="reset-join" class="text-button">Reset Join</button><div><button id="previous-join" class="button secondary">← Previous</button><button id="next-join" class="button secondary">Next →</button><button id="done-join" class="button primary">Done</button></div></div><p class="canvas-caption">Previous and Next keep your edits. Done applies all changes; closing cancels them.</p></dialog>
+    <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">Recalculate joins?</h2><p id="confirm-message"></p><div class="dialog-actions"><button id="confirm-no" class="button secondary">Keep editing</button><button id="confirm-yes" class="button primary">Continue</button></div></dialog>
+  </div>
+    <SiteFooter icon={home.assets.appIcon} appStoreUrl={home.appStoreUrl} video={home.assets.video} legalLinks={home.legalLinks} content={home.footer} homeHref="/" brandHref="/" />
+  </div>
+  <script>import '../components/stitch/controller';</script>
+</Layout>

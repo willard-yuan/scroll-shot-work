@@ -64,6 +64,7 @@ const renderUrl = (entry: SitemapEntry) => {
 const allPosts = blogLocaleCodes.flatMap((locale) => getBlogPosts(locale));
 
 const entries: SitemapEntry[] = [
+	{ loc: 'https://scrollshot.work/stitch/', lastmod: '2026-12-04', alternates: [] },
 	...homeLocaleCodes.map((locale) => {
 		const home = homeLocales[locale];
 		return {

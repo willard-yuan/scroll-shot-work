@@ -1,0 +1,65 @@
+---
+// Copy this file to src/pages/stitch.astro, module directory to src/lib/long-stitch.
+---
+<html lang="zh-CN">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><title>在线长图拼接</title></head>
+  <body>
+    <main>
+      <h1>在线长图拼接</h1>
+      <p>图片仅在浏览器本地处理。请选择同一页面、相同屏幕比例的滚动截图。</p>
+      <label>选择截图（按文件名顺序选择） <input id="files" type="file" accept="image/*" multiple /></label>
+      <p id="order"></p>
+      <button id="start" type="button">拼接并生成 PNG</button>
+      <button id="cancel" type="button" disabled>取消</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <a id="save" download="long-screenshot.png" hidden>下载长图</a>
+      <img id="result" alt="拼接结果" hidden />
+    </main>
+    <script>
+      import { stitch, type Progress } from '../lib/long-stitch/index.mjs';
+      const files = document.querySelector<HTMLInputElement>('#files')!;
+      const start = document.querySelector<HTMLButtonElement>('#start')!;
+      const cancel = document.querySelector<HTMLButtonElement>('#cancel')!;
+      const status = document.querySelector<HTMLParagraphElement>('#status')!;
+      const save = document.querySelector<HTMLAnchorElement>('#save')!;
+      const result = document.querySelector<HTMLImageElement>('#result')!;
+      let controller: AbortController | undefined;
+      let url: string | undefined;
+      files.onchange = () => {
+        document.querySelector('#order')!.textContent = Array.from(files.files || []).map(f => f.name).join(' → ');
+      };
+      cancel.onclick = () => controller?.abort();
+      start.onclick = async () => {
+        if (!files.files?.length) { status.textContent = '请先选择截图'; return; }
+        controller = new AbortController();
+        start.disabled = files.disabled = true; cancel.disabled = false;
+        save.hidden = result.hidden = true;
+        if (url) { URL.revokeObjectURL(url); url = undefined; }
+        try {
+          const out = await stitch(files.files, {
+            signal: controller.signal,
+            onProgress: ({ stage, completed, total }: Progress) => {
+              status.textContent = `${stage === 'preprocess' ? '读取图片' : stage === 'analyze' ? '检测接缝' : '生成长图'} ${completed}/${total}`;
+            },
+          });
+          url = URL.createObjectURL(out.blob);
+          result.src = save.href = url;
+          result.hidden = save.hidden = false;
+          const uncertain = out.analysis.items.filter(it => it.lowConfidence).length;
+          status.textContent = `${out.width} × ${out.height} 像素。${out.scaled ? '因画布限制已缩小。' : ''}${uncertain ? `${uncertain} 处接缝待确认，请检查结果。` : ''}`;
+        } catch (error) {
+          status.textContent = controller.signal.aborted ? '已取消' : (error as Error).message;
+        } finally { start.disabled = files.disabled = false; cancel.disabled = true; }
+      };
+      const cleanup = () => { controller?.abort(); if (url) URL.revokeObjectURL(url); };
+      window.addEventListener('pagehide', cleanup, { once: true });
+      document.addEventListener('astro:before-swap', cleanup, { once: true });
+    </script>
+  </body>
+</html>
+<style>
+  main { max-width: 54rem; margin: 2rem auto; padding: 1rem; font-family: system-ui, sans-serif; }
+  button, input, a { min-height: 44px; margin: .5rem; }
+  img { display: block; max-width: 100%; height: auto; margin-top: 1rem; }
+  [hidden] { display: none; }
+</style>
