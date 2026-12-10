@@ -1520,6 +1520,31 @@
 	text-decoration-color: var(--mint);
 }
 
+/* Partner badge, centered at the very bottom of the footer (home pages only) */
+.footer-badge {
+	display: flex;
+	justify-content: center;
+	margin-top: 36px;
+	padding-top: 28px;
+	border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.footer-badge a {
+	display: inline-flex;
+	line-height: 0;
+	opacity: 0.86;
+	transition: opacity 160ms ease;
+}
+
+.footer-badge a:hover {
+	opacity: 1;
+}
+
+.footer-badge img {
+	width: 100px;
+	height: 34px;
+}
+
 @media (max-width: 1080px) {
 	.hero {
 		grid-template-columns: 1fr;
