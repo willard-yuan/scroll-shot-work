@@ -91,14 +91,20 @@ const { icon, appStoreUrl, video, homeHref = '', brandHref, legalLinks, showBadg
 		</p>
 	</div>
 
-	{showBadge && (
-		<div class="footer-badge">
-			<a href="https://twelve.tools" target="_blank"><img src="https://twelve.tools/badge2-dark.svg" alt="Featured on Twelve Tools" width="148" height="40"></a>
-		</div>
-	)}
-	{showCodeMarketBadge && (
-		<div data-codemarket-widget="nl_5e1690d8f4dd4fab" data-theme-bg="#000000" data-theme-text="white" data-layout="grid" data-show-branding="false">
-			<a href="https://code.market?code.market=verified" title="ai tools code.market"><img src="https://code.market/assets/manage-product/featured-logo-dark.svg" alt="ai tools code.market" /></a>
+	{(showBadge || showCodeMarketBadge) && (
+		<div class="footer-badges">
+			{showBadge && (
+				<div class="footer-badge">
+					<a href="https://twelve.tools" target="_blank"><img src="https://twelve.tools/badge2-dark.svg" alt="Featured on Twelve Tools" width="148" height="40"></a>
+				</div>
+			)}
+			{showCodeMarketBadge && (
+				<div class="footer-badge">
+					<div data-codemarket-widget="nl_5e1690d8f4dd4fab" data-theme-bg="#000000" data-theme-text="white" data-layout="grid" data-show-branding="false">
+						<a href="https://code.market?code.market=verified" title="ai tools code.market"><img src="https://code.market/assets/manage-product/featured-logo-dark.svg" alt="ai tools code.market" /></a>
+					</div>
+				</div>
+			)}
 		</div>
 	)}
 </footer>
