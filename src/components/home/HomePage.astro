@@ -64,6 +64,7 @@ const conversionPage = page as ConversionPage;
 	alternateLinks={page.alternateLinks}
 	jsonLd={buildJsonLd(page)}
 >
+	{page.lang === 'en' && <script slot="head" is:inline src="https://code.market/widget.min.js" async></script>}
 	<div class="site-shell">
 		<SiteNav
 			icon={assets.appIcon}
@@ -108,6 +109,7 @@ const conversionPage = page as ConversionPage;
 			legalLinks={page.legalLinks}
 			content={page.footer}
 			showBadge={true}
+			showCodeMarketBadge={page.lang === 'en'}
 		/>
 	</div>
 </Layout>
