@@ -1538,10 +1538,11 @@
 	line-height: 0;
 }
 
+/* Both partner badges share one 100x30 box; contain keeps the SVGs undistorted. */
 .footer-badge img {
 	display: block;
-	block-size: 40px;
-	inline-size: auto;
+	block-size: 30px;
+	inline-size: 100px;
 	max-inline-size: 100%;
 	object-fit: contain;
 }
