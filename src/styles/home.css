@@ -1538,13 +1538,19 @@
 	line-height: 0;
 }
 
-/* Both partner badges share one 100x30 box; contain keeps the SVGs undistorted. */
+/* Partner badges share one 100x30 box; contain keeps the images undistorted. */
 .footer-badge img {
 	display: block;
 	block-size: 30px;
 	inline-size: 100px;
 	max-inline-size: 100%;
 	object-fit: contain;
+}
+
+/* PeerPush only ships a light badge. Invert + hue-rotate keeps its purple brand
+   color while turning the white background dark, matching the other badges. */
+.footer-badge img.footer-badge-invert {
+	filter: invert(1) hue-rotate(180deg);
 }
 
 @media (max-width: 1080px) {
