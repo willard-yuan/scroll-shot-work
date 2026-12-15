@@ -15,6 +15,7 @@ interface Props {
 	legalLinks: LinkItem[];
 	showBadge?: boolean;
 	showCodeMarketBadge?: boolean;
+	showPeerPushBadge?: boolean;
 	content: {
 		brandHome: string;
 		note: string;
@@ -39,7 +40,7 @@ interface Props {
 	};
 }
 
-const { icon, appStoreUrl, video, homeHref = '', brandHref, legalLinks, showBadge = false, showCodeMarketBadge = false, content } = Astro.props;
+const { icon, appStoreUrl, video, homeHref = '', brandHref, legalLinks, showBadge = false, showCodeMarketBadge = false, showPeerPushBadge = false, content } = Astro.props;
 ---
 
 <footer class="footer">
@@ -91,18 +92,21 @@ const { icon, appStoreUrl, video, homeHref = '', brandHref, legalLinks, showBadg
 		</p>
 	</div>
 
-	{(showBadge || showCodeMarketBadge) && (
+	{(showBadge || showCodeMarketBadge || showPeerPushBadge) && (
 		<div class="footer-badges">
 			{showBadge && (
 				<div class="footer-badge">
-					<a href="https://twelve.tools" target="_blank"><img src="https://twelve.tools/badge2-dark.svg" alt="Featured on Twelve Tools" width="148" height="40"></a>
+					<a href="https://twelve.tools" target="_blank" rel="noopener noreferrer"><img src="https://twelve.tools/badge2-dark.svg" alt="Featured on Twelve Tools" width="100" height="30" /></a>
 				</div>
 			)}
 			{showCodeMarketBadge && (
 				<div class="footer-badge">
-					<div data-codemarket-widget="nl_5e1690d8f4dd4fab" data-theme-bg="#000000" data-theme-text="white" data-layout="grid" data-show-branding="false">
-						<a href="https://code.market?code.market=verified" title="ai tools code.market"><img src="https://code.market/assets/manage-product/featured-logo-dark.svg" alt="ai tools code.market" /></a>
-					</div>
+					<a href="https://code.market?code.market=verified" target="_blank" rel="noopener noreferrer" title="ai tools code.market"><img src="https://code.market/assets/manage-product/featured-logo-dark.svg" alt="ai tools code.market" width="100" height="30" /></a>
+				</div>
+			)}
+			{showPeerPushBadge && (
+				<div class="footer-badge">
+					<a href="https://peerpush.com/p/scrollshot" target="_blank" rel="noopener noreferrer"><img class="footer-badge-invert" src="https://peerpush.com/p/scrollshot/badge.png" alt="ScrollShot on PeerPush" width="100" height="30" loading="lazy" /></a>
 				</div>
 			)}
 		</div>
