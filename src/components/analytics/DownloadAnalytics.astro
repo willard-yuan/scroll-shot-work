@@ -15,6 +15,7 @@
 		};
 
 		const pageType = () => {
+			if (document.querySelector('.stitch-app')) return 'stitch';
 			if (document.querySelector('.blog-post')) return 'blog_post';
 			if (document.querySelector('.blog-index-page')) return 'blog_index';
 			if (document.querySelector('.hero')) return 'home';
@@ -23,6 +24,7 @@
 
 		const placementFor = (link) => {
 			if (link.dataset.downloadPlacement) return link.dataset.downloadPlacement;
+			if (link.matches('.app-invitation-link')) return 'stitch_help';
 			if (link.closest('.nav-wrap')) return 'nav';
 			if (link.closest('.hero')) return 'hero';
 			if (link.closest('.pricing-section')) return 'pricing';
@@ -40,6 +42,7 @@
 			page: link.dataset.downloadPage || pageType(),
 			placement: placementFor(link),
 			label: link.dataset.downloadLabel || link.textContent.replace(/\s+/g, ' ').trim() || 'Download for iOS',
+			campaign: new URL(link.href).searchParams.get('ct'),
 			href: link.href,
 			path: window.location.pathname,
 		});
@@ -73,7 +76,7 @@
 		};
 
 		const links = () =>
-			Array.from(document.querySelectorAll(selector)).filter((link) => link.href.includes('apps.apple.com'));
+			Array.from(document.querySelectorAll(selector)).filter((link) => link.hostname === 'apps.apple.com' && /\/id6760192003\/?$/.test(link.pathname));
 
 		const wireClicks = () => {
 			links().forEach((link) => {

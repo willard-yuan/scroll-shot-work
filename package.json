@@ -16,6 +16,7 @@
   "dependencies": {
     "astro": "^6.3.1",
     "katex": "^0.17.0",
+    "parse5": "7.3.0",
     "rehype-katex": "^7.0.1",
     "rehype-raw": "^7.0.0",
     "remark-math": "^6.0.0"
