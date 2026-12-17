@@ -1,3 +1,7 @@
+---
+import DownloadQr from './DownloadQr.astro';
+---
+<DownloadQr lang={Astro.props.lang} />
 <script is:inline>
 	(() => {
 		const selector = 'a[data-download-ios], a[href*="apps.apple.com"]';
@@ -42,7 +46,7 @@
 			page: link.dataset.downloadPage || pageType(),
 			placement: placementFor(link),
 			label: link.dataset.downloadLabel || link.textContent.replace(/\s+/g, ' ').trim() || 'Download for iOS',
-			campaign: new URL(link.href).searchParams.get('ct'),
+			campaign: new URL(link.href).searchParams.get('ct') || document.body.dataset.campaign,
 			href: link.href,
 			path: window.location.pathname,
 		});
@@ -83,6 +87,7 @@
 				normalizeLink(link);
 				if (wiredClicks.has(link)) return;
 				wiredClicks.add(link);
+				link.addEventListener('qr-show', () => track('download_ios_qr_show', payloadFor(link)));
 				link.addEventListener('click', () => {
 					track('download_ios_click', payloadFor(link));
 				});
@@ -115,6 +120,16 @@
 			wireClicks();
 			observeImpressions();
 		};
+
+		document.addEventListener('click', (event) => {
+			const link = event.target.closest?.('a[href]');
+			if (!link) return;
+			if (link.hostname === 'mac.scrollshot.work' && link.pathname === '/ScrollShot.dmg') {
+				track('download_mac_click', payloadFor(link));
+			} else if (link.origin === location.origin && link.pathname === '/stitch/' && location.pathname !== '/stitch/') {
+				track('try_online_click', payloadFor(link));
+			}
+		});
 
 		window.__scrollShotDownloadAnalytics = { refresh };
 

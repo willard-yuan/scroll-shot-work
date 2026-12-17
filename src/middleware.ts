@@ -1,3 +1,4 @@
+import { downloadUrl } from './data/appStore';
 import { defineMiddleware } from 'astro:middleware';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 
@@ -18,10 +19,7 @@ export const onRequest = defineMiddleware(async (_, next) => {
 				if (loc && href?.startsWith('https://apps.apple.com/')) {
 					const url = new URL(href);
 					if (/\/id6760192003\/?$/.test(url.pathname)) {
-						url.searchParams.set('pt', '128617147');
-						url.searchParams.set('ct', campaign);
-						url.searchParams.set('mt', '8');
-						edits.push({ start: loc.startOffset, end: loc.endOffset, href: url.href.replaceAll('&', '&amp;') });
+						edits.push({ start: loc.startOffset, end: loc.endOffset, href: downloadUrl(campaign).replaceAll('&', '&amp;') });
 					}
 				}
 			}

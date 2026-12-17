@@ -1,0 +1,121 @@
+---
+const captions: Record<string, string> = {
+	en: 'Scan with your iPhone to download ScrollShot',
+	zh: '用 iPhone 扫码下载 ScrollShot',
+	'zh-Hant': '用 iPhone 掃碼下載 ScrollShot',
+	ja: 'iPhoneで読み取ってダウンロード',
+	ko: 'iPhone으로 스캔하여 다운로드',
+	de: 'Zum Download mit dem iPhone scannen',
+	es: 'Escanea con tu iPhone para descargar',
+	fr: 'Scannez avec votre iPhone pour télécharger',
+	it: 'Scansiona con iPhone per scaricare',
+	pt: 'Escaneie com o iPhone para baixar',
+	vi: 'Quét bằng iPhone để tải về',
+	nl: 'Scan met je iPhone om te downloaden',
+	ar: 'امسح الرمز بجهاز iPhone للتنزيل',
+	th: 'สแกนด้วย iPhone เพื่อดาวน์โหลด',
+	pl: 'Zeskanuj iPhonem, aby pobrać',
+};
+const lang = Astro.props.lang || 'en';
+---
+<div id="ios-qr" role="tooltip" hidden>
+	<img alt="" width="184" height="184" />
+	{captions[lang] ?? captions[lang.split('-')[0]] ?? captions.en}
+</div>
+<style>
+	#ios-qr {
+		position: fixed;
+		z-index: 10000;
+		width: 208px;
+		box-sizing: border-box;
+		padding: 6px 12px 16px;
+		border-radius: 18px;
+		background: white;
+		color: #171917;
+		box-shadow: 0 8px 36px #0007;
+		font: 600 14px/1.4 system-ui, sans-serif;
+		text-align: center;
+	}
+	img { display: block; }
+</style>
+<script>
+	import { renderSVG } from 'uqr';
+
+	const panel = document.querySelector<HTMLElement>('#ios-qr')!;
+	const image = panel.querySelector('img')!;
+	const desktop = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
+	let active: HTMLAnchorElement | undefined;
+	let timer: number;
+	let previousDescription: string | null;
+
+	function closeQr() {
+		clearTimeout(timer);
+		if (!active) return;
+		if (previousDescription === null) active.removeAttribute('aria-describedby');
+		else active.setAttribute('aria-describedby', previousDescription);
+		active = undefined;
+		panel.hidden = true;
+	}
+
+	function positionQr() {
+		if (!active) return;
+		const rect = active.getBoundingClientRect();
+		const height = panel.offsetHeight;
+		const width = panel.offsetWidth;
+		if (rect.bottom < 0 || rect.top > innerHeight || innerHeight < height + 24) return closeQr();
+		let left = (rect.left + rect.right - width) / 2;
+		let top = rect.bottom + 10;
+		if (top + height > innerHeight - 12) {
+			if (rect.top >= height + 22) top = rect.top - height - 10;
+			else {
+				left = rect.left > width + 22 ? rect.left - width - 10 : rect.right + 10;
+				top = Math.max(12, Math.min(rect.top, innerHeight - height - 12));
+			}
+		}
+		panel.style.left = Math.max(12, Math.min(left, innerWidth - width - 12)) + 'px';
+		panel.style.top = top + 'px';
+	}
+
+	function enter(event: Event) {
+		if (!desktop.matches || !(event.target instanceof Element)) return;
+		const link = event.target.closest<HTMLAnchorElement>('a[href]');
+		if (!link || link.hostname !== 'apps.apple.com' || !/\/id6760192003\/?$/.test(link.pathname)) return;
+		if (event.type === 'focusin' && !link.matches(':focus-visible')) return;
+		clearTimeout(timer);
+		if (link === active) return;
+		closeQr();
+		const path = document.body.dataset.iosQr;
+		if (!path) return;
+		timer = window.setTimeout(() => {
+			const url = new URL(path, location.origin);
+			const svg = renderSVG(url.href, { border: 4, ecc: 'M' });
+			image.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+			active = link;
+			previousDescription = link.getAttribute('aria-describedby');
+			link.setAttribute('aria-describedby', [previousDescription, panel.id].filter(Boolean).join(' '));
+			panel.hidden = false;
+			positionQr();
+			if (!panel.hidden) link.dispatchEvent(new Event('qr-show'));
+		}, event.type === 'focusin' ? 0 : 220);
+	}
+
+	function leave(event: Event) {
+		if (!(event.target instanceof Element)) return;
+		const link = event.target.closest('a[href*="apps.apple.com"]');
+		if (!link || (event instanceof PointerEvent && event.relatedTarget instanceof Node && link.contains(event.relatedTarget))) return;
+		if (event.type === 'pointerout' && link.matches(':focus-visible')) return;
+		clearTimeout(timer);
+		timer = window.setTimeout(closeQr, 180);
+	}
+
+	document.addEventListener('pointerover', enter);
+	document.addEventListener('focusin', enter);
+	document.addEventListener('pointerout', leave);
+	document.addEventListener('focusout', leave);
+	panel.addEventListener('pointerenter', () => clearTimeout(timer));
+	panel.addEventListener('pointerleave', closeQr);
+	document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQr(); });
+	window.addEventListener('scroll', positionQr, { passive: true });
+	window.addEventListener('resize', positionQr);
+	desktop.addEventListener('change', closeQr);
+</script>

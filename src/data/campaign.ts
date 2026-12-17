@@ -1,3 +1,4 @@
+import { campaignLocale } from './appStore';
 import { createHash } from 'node:crypto';
 
 // Keep these identifiers stable, including when a post title or slug changes.
@@ -15,7 +16,7 @@ const shortId = (key: string) => createHash('sha256').update(key).digest('hex').
 
 export function pageCampaign(path: string, lang: string, articleKey?: string) {
 	const locale = lang.toLowerCase();
-	const code = locale === 'zh-hant' ? 'zht' : locale === 'pt-br' ? 'ptbr' : locale.split('-')[0];
+	const code = campaignLocale(locale);
 	const route = path.replace(/\/+$/, '');
 	const section = articleKey
 		? 'blog_' + (articleIds[articleKey] ?? shortId(articleKey))

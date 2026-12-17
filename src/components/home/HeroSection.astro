@@ -4,6 +4,7 @@ interface Props {
 	video: string;
 	videoCover: string;
 	content: {
+		guide?: { href: string; label: string };
 		eyebrow: string;
 		title: string;
 		subtitle: string;
@@ -32,7 +33,7 @@ const secondaryIsDark = Boolean(content.secondaryCtaApple);
 <section class="hero" id="top">
 	<div class="hero-copy">
 		<p class="eyebrow">{content.eyebrow}</p>
-		<h1>{content.title}</h1>
+		<h1 class:list={{ "guide-heading": content.guide }}>{content.title}</h1>
 		<h2>{content.subtitle}</h2>
 		<p class="hero-text">{content.text}</p>
 		<div class="hero-actions">
@@ -63,6 +64,7 @@ const secondaryIsDark = Boolean(content.secondaryCtaApple);
 				Try Online Free
 			</a>
 		</div>
+		{content.guide && <a class="hero-guide" href={content.guide.href}>{content.guide.label} →</a>}
 		{
 			content.trustSignals && (
 				<div class="hero-trust-list" aria-label="ScrollShot 信任信号">

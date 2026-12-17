@@ -69,7 +69,7 @@ function redrawList() {
   refreshControls();
 }
 function refreshControls() {
-  for (const id of ['add', 'add-more', 'reverse', 'sort', 'example', 'undo', 'clear']) {
+  for (const id of ['add', 'add-more', 'reverse', 'sort', 'example', 'try-sample', 'undo', 'clear']) {
     ($<HTMLButtonElement>(id)).disabled = busy || (id === 'clear' && !entries.length);
   }
   input.disabled = busy;
@@ -337,19 +337,72 @@ $('done-join').onclick = async () => {
   } catch (error) { announce(signal.aborted ? 'Update canceled. Your previous result has been kept.' : friendlyError(error)); }
   finally { controller = null; setBusy(false); }
 };
-$('example').onclick = async () => {
-  if (busy) return;
-  if (entries.length) { announce('Clear your current screenshots before trying the example.'); return; }
-  setBusy(true);
-  try {
+function samplePage() {
     const canvas = document.createElement('canvas'); canvas.width = 720; canvas.height = 2400; const ctx = canvas.getContext('2d')!;
     ctx.fillStyle = '#f4f0e6'; ctx.fillRect(0, 0, 720, 2400);
     ctx.fillStyle = '#264d3b'; ctx.fillRect(35, 30, 650, 260); ctx.fillStyle = '#e1e9c8'; ctx.font = '16px sans-serif'; ctx.fillText('FIELD NOTES / VOL. 08', 65, 76); ctx.font = 'bold 44px Georgia'; ctx.fillText('A slower kind', 65, 145); ctx.fillText('of weekend.', 65, 198);
     const titles = ['Find a little green', 'Take the scenic route', 'Stop for something good', 'Leave room to wander', 'Bring the day home', 'Keep the small moments', 'Make space for more'];
     titles.forEach((title, i) => { const y = 345 + i * 285; ctx.fillStyle = '#668168'; ctx.font = '13px sans-serif'; ctx.fillText(`0${i + 1} / WEEKEND NOTES`, 45, y); ctx.fillStyle = '#243f33'; ctx.font = 'bold 28px Georgia'; ctx.fillText(title, 45, y + 43); ctx.font = '18px sans-serif'; const lines = ['Some of the best days begin without a plan.', `Note ${i + 1}: a new corner, a quiet path, a different view.`, 'Take your time. There is a little more to see.', 'Save the moments you want to come back to.']; lines.forEach((line, row) => ctx.fillText(line, 45, y + 84 + row * 29)); ctx.fillStyle = ['#9eb098','#c69a79','#91a8ad'][i % 3]; ctx.fillRect(45, y + 213, 630 - i * 39, 22); });
+    return canvas;
+}
+
+function sampleShot(canvas: HTMLCanvasElement, index: number) {
+  const shot = document.createElement('canvas');
+  shot.width = 720;
+  shot.height = 1100;
+  const c = shot.getContext('2d')!;
+  c.fillStyle = '#f4f0e6';
+  c.fillRect(0, 0, 720, 1100);
+  c.drawImage(canvas, 0, index * 600, 720, 992, 0, 64, 720, 992);
+  c.fillStyle = '#203a2e';
+  c.fillRect(0, 0, 720, 64);
+  c.fillRect(0, 1056, 720, 44);
+  c.fillStyle = '#f4f0e6';
+  c.font = '20px sans-serif';
+  c.fillText('‹    Weekend Journal', 28, 41);
+  c.font = '13px sans-serif';
+  c.fillText('FIELD NOTES                                      SAVE FOR LATER', 30, 1083);
+
+  return shot;
+}
+
+function drawSamples() {
+  const page = samplePage();
+  const result = $<HTMLCanvasElement>('sample-result').getContext('2d')!;
+  result.drawImage(page, 0, 0, 720, 2192, 0, 26, 288, 877);
+  for (let index = 0; index < 3; index++) {
+    const shot = sampleShot(page, index);
+    $<HTMLCanvasElement>(`sample-${index + 1}`).getContext('2d')!.drawImage(shot, 0, 0, 288, 440);
+    if (index === 0) result.drawImage(shot, 0, 0, 720, 64, 0, 0, 288, 26);
+    if (index === 2) result.drawImage(shot, 0, 1056, 720, 44, 0, 903, 288, 17);
+  }
+}
+drawSamples();
+
+$('try-sample').onclick = () => {
+  workspace.scrollIntoView({ block: 'start' });
+  $('example').click();
+};
+
+$('example').onclick = async () => {
+  if (busy) return;
+  if (entries.length) { announce('Clear your current screenshots before trying the example.'); return; }
+  setBusy(true);
+  try {
+    const canvas = samplePage();
     const files: File[] = [];
-    for (let i = 0; i < 3; i++) { const shot = document.createElement('canvas'); shot.width = 720; shot.height = 1100; const c = shot.getContext('2d')!; c.fillStyle = '#f4f0e6'; c.fillRect(0, 0, 720, 1100); c.drawImage(canvas, 0, i * 600, 720, 992, 0, 64, 720, 992); c.fillStyle = '#203a2e'; c.fillRect(0, 0, 720, 64); c.fillRect(0, 1056, 720, 44); c.fillStyle = '#f4f0e6'; c.font = '20px sans-serif'; c.fillText('‹    Weekend Journal', 28, 41); c.font = '13px sans-serif'; c.fillText('FIELD NOTES                                      SAVE FOR LATER', 30, 1083); const blob = await new Promise<Blob>((resolve, reject) => shot.toBlob(b => b ? resolve(b) : reject(new Error('Could not create the example.')), 'image/png')); files.push(new File([blob], `weekend-${i + 1}.png`, { type: 'image/png', lastModified: i + 1 })); shot.width = shot.height = 0; }
-    canvas.width = canvas.height = 0; setBusy(false); await addFiles(files); announce('Three example screenshots added. Select Stitch Screenshots to try it.');
+    for (let i = 0; i < 3; i++) {
+      const shot = sampleShot(canvas, i);
+      const blob = await new Promise<Blob>((resolve, reject) =>
+        shot.toBlob(b => b ? resolve(b) : reject(new Error('Could not create the example.')), 'image/png'));
+      files.push(new File([blob], `weekend-${i + 1}.png`, { type: 'image/png', lastModified: i + 1 }));
+    }
+    setBusy(false);
+    await addFiles(files);
+    if (entries.length === 3 && entries.every(entry => entry.prepared)) {
+      announce('Three example screenshots added. Select Stitch Screenshots to try it.');
+      $('stitch').focus({ preventScroll: true });
+    }
   } catch (error) { announce(friendlyError(error)); setBusy(false); }
 };
 window.addEventListener('pagehide', (event) => {

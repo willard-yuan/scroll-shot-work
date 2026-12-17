@@ -1,0 +1,53 @@
+---
+import { appStoreUrls, campaignStores, appleParams } from '../../data/appStore';
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex,nofollow" />
+		<title>ScrollShot on the App Store</title>
+		<style>
+			body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #101110; font: 600 18px system-ui; }
+			a { color: #69db92; padding: 1rem; }
+		</style>
+	</head>
+	<body>
+		<a href={appStoreUrls.en}>Open ScrollShot in the App Store ↗</a>
+		<script define:vars={{ campaignStores, appleParams }}>
+			(() => {
+				const link = document.querySelector('a');
+				const campaign = new URLSearchParams(location.search).get('ct');
+				const code = campaign?.split('_').at(-1);
+				if (!/^web_[a-z0-9_]{1,26}$/.test(campaign) || !Object.hasOwn(campaignStores, code)) {
+					location.replace(link.href);
+					return;
+				}
+				link.href = campaignStores[code];
+				link.search = new URLSearchParams({ ...appleParams, ct: campaign }).toString();
+				let redirected = false;
+				const redirect = () => {
+					if (redirected) return;
+					redirected = true;
+					clearTimeout(timer);
+					location.replace(link.href);
+				};
+				const timer = setTimeout(redirect, 1000);
+				const analytics = document.createElement('script');
+				analytics.dataset.websiteId = '33402641-9a59-4a9a-9609-8715f1a1e174';
+				analytics.dataset.autoTrack = 'false';
+				analytics.src = 'https://umami.yongyuan.name/script.js';
+				analytics.onload = async () => {
+					try {
+						await window.umami?.track('download_ios_qr_scan', { campaign });
+					} finally {
+						redirect();
+					}
+				};
+				analytics.onerror = redirect;
+				document.head.append(analytics);
+			})();
+		</script>
+	</body>
+</html>

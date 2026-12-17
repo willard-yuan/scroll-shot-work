@@ -2,6 +2,7 @@ import { appStoreUrls, site, localeAssets, alternates, icons, zhRating, zhRating
 
 export const enHomeLocale = {
 	lang: 'en',
+	lastModified: '2026-12-17',
 	ogLocale: 'en_US',
 	url: site.url,
 	alternateLinks: alternates,
@@ -179,7 +180,7 @@ export const enHomeLocale = {
 			text: 'Save long webpages, blog posts, product docs, and step-by-step tutorials as one readable long image.',
 			image: localeAssets.en.trim,
 			className: 'web-scene',
-			cta: { label: 'View features', href: '#features' },
+			cta: { label: 'How to take a long screenshot on iPhone', href: '/blog/how-to-take-a-long-screenshot-on-iphone/' },
 		},
 		{
 			title: 'Themes, languages, sharing',
@@ -238,7 +239,11 @@ export const enHomeLocale = {
 	pricingNote: 'Exact Pro pricing, subscription, or lifetime purchase options are shown in the App Store. You can start with free manual stitching before upgrading.',
 	pricingButtonLabel: 'Get ScrollShot',
 	faqs: [
-		['How is ScrollShot different from system screenshots?', 'System screenshots capture the current screen. ScrollShot is designed for scrolling content, turning a recording or multiple screenshots into one long image with fine tuning, scrollbar cleanup, and PDF sharing.'],
+		['What is a scrolling screenshot?', 'A scrolling screenshot captures content beyond the visible screen in one continuous image. For example, it can show an entire conversation, from the first question to the last reply.'],
+		['How do I take a long screenshot on iPhone?', 'In Safari, take a screenshot, tap its preview and choose Full Page if available. For a chat, capture overlapping screenshots and select them in order in ScrollShot, or import a screen recording with Pro.', '/blog/how-to-take-a-long-screenshot-on-iphone/', 'Follow the iPhone guide'],
+		['How do I take a scrolling screenshot on Mac?', 'For a webpage, use Capture full size screenshot in Chrome DevTools. For a Mac app, select the scrolling area in ScrollShot for Mac and scroll steadily, keeping fixed toolbars outside the selection.', '/blog/how-to-take-long-scrolling-screenshot-on-mac/', 'See the Mac instructions'],
+		['How do I combine multiple screenshots into one image?', 'Leave a few lines of the same text in consecutive screenshots. Add them from top to bottom, review each join and adjust it if a line appears twice or goes missing.', '/stitch/', 'Stitch screenshots online'],
+		['Can I stitch screenshots for free without installing an app?', 'Yes. Open the free browser tool on your phone or computer, add overlapping screenshots and download a PNG or JPG. Your images stay in your browser. No account is required.', '/stitch/', 'Open the free tool'],
 		['How does automatic stitching work?', 'Start a system screen recording, scroll through the content, then choose the video in ScrollShot. The app extracts frames, removes duplicates, matches overlap regions, and generates a long image.'],
 		['How is manual stitching order decided?', 'By default, ScrollShot stitches images in the order you select them. The first selected image becomes the top of the final long image.'],
 		['What content works best?', 'Chats, webpages, app screens, transactions, tutorials, long articles, product docs, and social content are all good fits.'],

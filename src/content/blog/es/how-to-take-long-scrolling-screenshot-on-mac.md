@@ -3,7 +3,7 @@ title: "Cómo hacer una captura de pantalla larga en Mac"
 seoTitle: "Captura larga en Mac para páginas web y apps"
 description: "Haz una captura de página completa en Firefox o Chrome, o usa una app de captura con desplazamiento para guardar un chat de Slack o un PDF en Vista previa."
 date: "2026-08-05"
-updated: "2026-12-01"
+updated: "2026-12-17"
 category: "Guía"
 author: "Equipo de ScrollShot"
 tags: ["Captura de pantalla larga Mac", "Captura de desplazamiento Mac", "Captura de scroll Mac", "ScrollShot para Mac", "Herramienta de captura macOS", "Desplazar y unir"]
@@ -26,12 +26,32 @@ faq:
     answer: "PNG para calidad y transparencia; JPG si el tamaño importa y no necesitas transparencia; PDF solo si necesitas texto consultable."
 ---
 
-Para hacer **una captura de pantalla larga en Mac**, fíjate en dónde está abierto el contenido. Si quieres guardar un artículo de arriba abajo, usa la captura de página completa del navegador. Si quieres guardar un hilo de Slack en su app de escritorio, usa una herramienta de captura con desplazamiento.
+Para hacer una **captura de pantalla completa en Mac**, pulsa `Mayús + Comando + 3` si quieres guardar todo lo que ves en el monitor. Si el final del artículo o de la conversación queda fuera de la pantalla, elige el método según lo que quieras conservar.
 
-- **Para capturar una página web completa**, en Firefox haz clic derecho en una zona vacía de la página, abre la herramienta de capturas y elige guardar la página completa. En Chrome, una extensión como GoFullPage hace la captura de la pestaña. Estas herramientas trabajan sobre la página abierta en el navegador. [Guía de capturas de Firefox](https://support.mozilla.org/es/kb/firefox-screenshots).
-- **Para hacer una captura con desplazamiento en una app**, selecciona el área que quieres guardar, como la columna de mensajes de Slack o un PDF abierto en Vista previa. Una herramienta como ScrollShot reúne los tramos que aparecen al desplazarte y los une en una imagen. [Ver los pasos en ScrollShot para Mac](#paso-a-paso-hacer-una-captura-larga-con-scrollshot-para-mac).
+## Cómo hacer una captura de pantalla completa en Mac
 
-Si buscabas una **captura de pantalla completa en Mac** para guardar lo que ves en el monitor, pulsa `Cmd + Mayús + 3`. El atajo captura la pantalla visible. Para incluir el contenido que aparece más abajo al desplazarte, elige uno de los métodos anteriores. [Atajos de captura del Mac](https://support.apple.com/es-es/102646).
+| Qué quieres guardar | Método | Resultado |
+| --- | --- | --- |
+| Todo lo visible en el monitor | Mayús + Comando + 3 | Una imagen por pantalla |
+| Una ventana concreta | Mayús + Comando + 4, barra espaciadora y clic en la ventana | Una imagen de la ventana visible |
+| Una página web hasta el final | Captura de página completa en Firefox o Chrome | Una imagen larga |
+| Una conversación dentro de una app | Selección del área y desplazamiento en ScrollShot | Una imagen continua del chat |
+
+Los [atajos de captura de macOS](https://support.apple.com/es-es/102646) sirven para guardar la parte visible. Si la conversación tiene su propia barra de desplazamiento, sigue los pasos para aplicaciones que aparecen más abajo.
+
+### Cómo capturar una página web completa
+
+- **Firefox.** Haz clic derecho en una zona vacía, elige **Hacer captura de pantalla**, selecciona la página completa y descarga el archivo. [Guía de Firefox](https://support.mozilla.org/es/kb/firefox-screenshots).
+- **Chrome.** Abre las herramientas para desarrolladores con `Opción + Comando + I`. Pulsa `Comando + Mayús + P`, escribe `screenshot` y elige **Capture full size screenshot**. Comprueba que el PNG incluya las imágenes del final.
+- **Safari.** Si te sirve un PDF, pulsa `Comando + P` y elige **PDF → Guardar como PDF**. Revisa los saltos de página en la vista previa. Para conservar el diseño en una sola imagen, usa la captura con desplazamiento.
+
+### Cómo hacer una captura con desplazamiento en una app
+
+En Slack, selecciona la columna de mensajes sin incluir los canales ni el cuadro de texto. Desplázate despacio hasta la última respuesta y revisa la unión donde aparecen las fechas. [Ver los pasos ilustrados en ScrollShot para Mac](#paso-a-paso-hacer-una-captura-larga-con-scrollshot-para-mac).
+
+### Cómo unir varias capturas de pantalla
+
+Si ya tienes las imágenes, [abre el editor gratuito en el navegador](/stitch/). Añade las capturas en orden, con varias líneas en común entre cada par. Pulsa **Stitch Screenshots**, comprueba que cada mensaje aparezca una sola vez y descarga el PNG.
 
 Para una conversación que tienes abierta en el iPhone, los pasos de grabación y unión están en la [guía de ScrollShot para iOS](/es/blog/por-que-elegir-scrollshot-capturas-largas-ios/).
 

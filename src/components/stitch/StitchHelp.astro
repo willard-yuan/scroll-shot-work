@@ -22,7 +22,7 @@ const steps = [
   },
 ];
 const uses = [
-  { tag: 'SUPPORT & OPERATIONS', title: 'Hand over the whole conversation.', text: 'Bring a customer question, the replies, and the resolution into one readable image. Give the next person the context without a stack of attachments.' },
+  { tag: 'SUPPORT & OPERATIONS', title: 'Combine chat screenshots.', text: 'Bring a customer question, the replies, and the resolution into one readable image. Give the next person the context without a stack of attachments.' },
   { tag: 'READING & RESEARCH', title: 'Keep the details worth revisiting.', text: 'Save a continuous passage from an article, tutorial, or reference page. Useful when the source app offers individual screenshots but no full-page capture.' },
   { tag: 'DESIGN & QA', title: 'Show where the issue sits.', text: 'Combine captures of a long interface to show a layout problem in context. Share the surrounding sections with a designer or developer before adding notes in your usual review tool.' },
 ];
@@ -62,10 +62,29 @@ const faqs = [
 ];
 ---
 <div class="stitch-help">
+  <section class="sample-guide" aria-labelledby="sample-heading">
+    <div>
+      <p class="help-kicker">FREE ONLINE SCREENSHOT STITCHER</p>
+      <h2 class="help-title" id="sample-heading">Combine three screenshots into one long image</h2>
+      <p class="help-lead">Look for “Take the scenic route” in the first two captures. ScrollShot matches the repeated lines and merges the screenshots vertically so you read each passage once.</p>
+      <button type="button" class="help-link sample-action" id="try-sample" aria-controls="workspace">Try with sample screenshots <span aria-hidden="true">↑</span></button>
+    </div>
+    <figure class="sample-figure">
+      <div class="sample-inputs">
+        <span>Before · 3 screenshots</span>
+        {[1, 2, 3].map(n => <canvas width="288" height="440" id={`sample-${n}`} aria-hidden="true"></canvas>)}
+      </div>
+      <span class="sample-arrow" aria-hidden="true">→</span>
+      <div class="sample-output">
+        <span>After · 1 image</span>
+        <canvas width="288" height="920" id="sample-result" aria-hidden="true"></canvas>
+      </div>
+    </figure>
+  </section>
   <section class="help-guide" aria-labelledby="stitch-guide-heading">
     <div class="help-heading">
       <p class="help-kicker">FROM CAPTURES TO CONTEXT</p>
-      <h2 class="help-title" id="stitch-guide-heading">A complete view,<br />in three steps.</h2>
+      <h2 class="help-title" id="stitch-guide-heading">How to stitch overlapping screenshots</h2>
       <p class="help-lead">A little overlap is all you need to get started. You stay in control of the order, the joins, and the final file.</p>
       <a class="help-link" href="#workspace">Back to the stitcher <span aria-hidden="true">↑</span></a>
     </div>
@@ -80,7 +99,7 @@ const faqs = [
   </section>
 
   <section class="help-use-cases" aria-labelledby="stitch-use-heading">
-    <div class="use-heading"><p class="help-kicker">MADE FOR EVERYDAY HANDOFFS</p><h2 class="help-title" id="stitch-use-heading">One image. All the context.</h2></div>
+    <div class="use-heading"><p class="help-kicker">MADE FOR EVERYDAY HANDOFFS</p><h2 class="help-title" id="stitch-use-heading">From chat screenshots to full articles</h2></div>
     <div class="use-grid">
       {uses.map(use => (
         <article class="use-card"><p class="use-tag">{use.tag}</p><h3>{use.title}</h3><p>{use.text}</p></article>
@@ -90,7 +109,7 @@ const faqs = [
 
   <aside class="app-invitation" aria-labelledby="stitch-app-heading">
     <img src={appIcon} width="52" height="52" alt="" loading="lazy" />
-    <div class="app-invitation-copy"><p class="help-kicker">SCROLLSHOT FOR IPHONE</p><h2 class="app-invitation-title" id="stitch-app-heading">Prefer to record one scroll?</h2><p>Turn a scrolling screen recording into a long image with ScrollShot Pro. The iPhone app also lets you share your result as a PDF.</p></div>
+    <div class="app-invitation-copy"><p class="help-kicker">SCROLLSHOT FOR IPHONE</p><h2 class="app-invitation-title" id="stitch-app-heading">Prefer to record one scroll?</h2><p>Turn a scrolling screen recording into a long image with ScrollShot Pro. The iPhone app also lets you share your result as a PDF.</p><a class="help-link" href="/blog/how-to-take-a-long-screenshot-on-iphone/">How to take a long screenshot on iPhone →</a></div>
     <a class="app-invitation-link" href={appStoreUrl} target="_blank" rel="noopener noreferrer">Explore the iPhone app <span aria-hidden="true">↗</span></a>
   </aside>
 
@@ -108,6 +127,20 @@ const faqs = [
 </div>
 
 <style>
+  .sample-guide { display:grid; grid-template-columns: 2fr 3fr; gap:36px; align-items:center; padding-bottom:44px; margin-bottom:44px; border-bottom:1px solid var(--line); }
+  .sample-action { background:none; border:0; padding:0; cursor:pointer; text-align:left; }
+  .sample-figure { display:grid; grid-template-columns:minmax(0,3fr) auto minmax(0,1fr); align-items:center; gap:clamp(6px,1.4vw,20px); margin:0; padding:clamp(10px,2vw,28px); background:var(--panel); border:1px solid var(--line); border-radius:16px; font-size:.75rem; text-align:center; color:var(--muted); }
+  .sample-inputs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .sample-inputs span { grid-column:1/-1; }
+  .sample-output { display:grid; gap:8px; justify-items:center; color:var(--mint); }
+  .sample-figure canvas { display:block; width:100%; height:auto; border-radius:5px; }
+  .sample-output canvas { max-width:104px; }
+  .sample-arrow { color:var(--mint); font-size:1.5rem; }
+  @media(max-width:850px) {
+    .sample-guide { grid-template-columns:minmax(0,1fr); gap:18px; }
+    .sample-guide .help-lead { max-width:60ch; }
+    .sample-figure { font-size:.6875rem; }
+  }
   .stitch-help { padding: 60px 0 64px; }
   .stitch-help [id] { scroll-margin-top: 88px; }
   .help-guide, .help-faq { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.7fr); gap: 64px; }

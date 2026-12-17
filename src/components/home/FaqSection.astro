@@ -6,7 +6,7 @@ interface Props {
 		kicker: string;
 		title: string;
 	};
-	faqs: Array<[string, string]>;
+	faqs: ReadonlyArray<readonly string[]>;
 }
 
 const { heading, faqs } = Astro.props;
@@ -15,14 +15,19 @@ const { heading, faqs } = Astro.props;
 <section class="section faq-section" id="faq">
 	<SectionHeading kicker={heading.kicker} title={heading.title} />
 	<div class="faq-list">
-		{faqs.map(([q, a], index) => (
+		{faqs.map(([q, a, href, label], index) => (
 			<details class="faq-item" open={index === 0}>
 				<summary>
 					<span>{String(index + 1).padStart(2, '0')}</span>
 					{q}
 				</summary>
-				<p>{a}</p>
+				<p>{a}{href && <> <a href={href}>{label} →</a></>}</p>
 			</details>
 		))}
 	</div>
 </section>
+
+<style>
+	.faq-item p a { color: #69db92; text-decoration: underline; text-underline-offset: .2em; }
+	.faq-item p a:hover { color: white; }
+</style>

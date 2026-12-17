@@ -22,6 +22,7 @@ const {
 	articleKey,
 } = Astro.props;
 
+const campaign = pageCampaign(Astro.url.pathname, lang, articleKey);
 const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 // Arabic (and any future RTL language) needs dir="rtl" on <html> so the browser
 // lays out text, flex/grid, and the language switcher mirrored correctly.
@@ -73,10 +74,10 @@ const textDirection = lang === 'ar' ? 'rtl' : 'ltr';
 		<title>{title}</title>
 		{jsonLdItems.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
 	</head>
-	<body data-campaign={pageCampaign(Astro.url.pathname, lang, articleKey)}>
+	<body data-campaign={campaign} data-ios-qr={`/go/ios/?ct=${campaign}`}>
 		{!toolPage && <LanguagePrompt />}
 		<slot />
-		<DownloadAnalytics />
+		<DownloadAnalytics lang={lang} />
 		{!toolPage && <><EngagementAnalytics /><LanguageAnalytics /><BlogAnalytics /></>}
 	</body>
 </html>

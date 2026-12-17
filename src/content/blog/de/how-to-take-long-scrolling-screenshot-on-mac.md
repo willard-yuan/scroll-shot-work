@@ -1,9 +1,9 @@
 ---
 title: "So machst du einen Scroll-Screenshot auf dem Mac"
-seoTitle: "Scroll-Screenshot auf dem Mac für Webseiten und Apps"
-description: "Erfasse eine ganze Webseite in Firefox oder Chrome. Für einen Slack-Chat oder ein PDF in der Vorschau zeigt dir die Anleitung die Aufnahme beim Scrollen."
+seoTitle: "Scroll-Screenshot am Mac erstellen – Ganze Seite aufnehmen"
+description: "Speichere eine ganze Webseite als PNG oder PDF. So gelingen Scroll-Screenshots am Mac in Chrome, Firefox und Safari sowie lange Aufnahmen von Slack-Chats."
 date: "2026-08-05"
-updated: "2026-12-01"
+updated: "2026-12-17"
 category: "Anleitung"
 author: "ScrollShot Team"
 tags: ["Langes Bildschirmfoto Mac", "Scroll-Screenshot Mac", "Bildschirmfoto scrollen Mac", "ScrollShot für Mac", "macOS Screenshot-Tool", "Scrollen und Zusammensetzen"]
@@ -21,17 +21,36 @@ faq:
   - question: "Funktionieren scrollende Bildschirmfotos auch für PDFs und Dokumente?"
     answer: "Ja, wenn du eine native Scroll-Erfassungs-App (ScrollShot, Shottr, CleanShot X) auf dem in der Vorschau oder einem Reader geöffneten PDF verwendest. „Als PDF sichern\" liefert ein Dokument, kein Bild."
   - question: "Warum hat mein scrollendes Bildschirmfoto doppelte Kopfzeilen?"
-    answer: "Die Seite hat ein sticky Element — eine Chat-Blase, Navigationsleiste oder Cookie-Banner — das beim Scrollen fix bleibt. Schließe oder blenden es vor der Aufnahme aus."
+    answer: "Die Seite hat ein sticky Element — eine Chat-Blase, Navigationsleiste oder Cookie-Banner — das beim Scrollen fix bleibt. Schließe es oder blende es vor der Aufnahme aus."
   - question: "In welchem Format sollte ich scrollende Bildschirmfotos speichern?"
     answer: "PNG für Qualität und Transparenz; JPG wenn die Dateigröße wichtig ist und du keine Transparenz brauchst; PDF nur wenn du durchsuchbaren Text benötigst."
 ---
 
-Für einen **Scroll-Screenshot auf dem Mac** kommt es darauf an, wo der Inhalt geöffnet ist. Einen langen Artikel kannst du direkt im Browser als ganze Seite speichern. Für einen Chat in der Slack-App brauchst du ein Screenshot-Tool, das beim Scrollen mehrere Ausschnitte erfasst und zusammenfügt.
+Für einen **Scroll-Screenshot am Mac** kannst du eine ganze Webseite direkt im Browser aufnehmen. Für einen Chat in Slack wählst du nur den Nachrichtenbereich aus und scrollst während der Aufnahme. Wenn du nur den sichtbaren Bildschirm brauchst, genügt [Umschalt + Befehl + 3](https://support.apple.com/de-de/102646).
 
-- **Screenshot der ganzen Webseite.** Klicke in Firefox mit der rechten Maustaste auf eine freie Stelle und wähle **Bildschirmfoto aufnehmen** und dann **Gesamte Seite speichern**. In Chrome geht das zum Beispiel mit der Erweiterung GoFullPage. Die Aufnahme bleibt auf die geöffnete Webseite beschränkt. [Anleitung für Firefox](https://support.mozilla.org/de/kb/firefox-screenshots).
-- **Screenshot beim Scrollen in einer App.** Markiere in einem Tool wie ScrollShot den gewünschten Bereich, etwa die Nachrichten in Slack oder ein PDF in der Vorschau. Scrolle durch den Inhalt, während das Tool die sichtbaren Abschnitte aufnimmt und zu einem langen Bild zusammensetzt. [Zur Anleitung für ScrollShot auf dem Mac](#schritt-für-schritt-ein-langes-bildschirmfoto-mit-scrollshot-für-mac-machen).
+## Kurzanleitung für einen Screenshot mit Scrollen am Mac
 
-Wenn du einfach **den ganzen sichtbaren Bildschirm** fotografieren möchtest, drücke `⌘ + Umschalt + 3`. Die Tastenkombination nimmt den aktuellen Bildschirminhalt auf. Für Inhalte unterhalb des sichtbaren Ausschnitts brauchst du eine der beiden Methoden oben. [Mac-Tastenkürzel für Bildschirmfotos](https://support.apple.com/de-de/102646).
+1. Öffne den Anfang des Abschnitts, den du aufnehmen möchtest. Blende störende Banner aus und warte, bis alle Bilder geladen sind.
+2. Wähle im Browser die ganze Seite oder markiere in ScrollShot den Bereich, der sich beim Scrollen bewegt. Lass die Seitenleiste und das Eingabefeld außerhalb der Auswahl.
+3. Prüfe in der Vorschau die erste und die letzte Zeile. Speichere das Ergebnis als PNG, wenn du ein durchgehendes Bild brauchst.
+
+## Eine ganze Webseite ohne zusätzliche App aufnehmen
+
+### Firefox – die gesamte Seite als Bild speichern
+
+Klicke mit der rechten Maustaste auf eine freie Stelle der Webseite. Wähle **Bildschirmfoto aufnehmen**, dann **Gesamte Seite speichern** und anschließend **Herunterladen**. Die [Firefox-Anleitung](https://support.mozilla.org/de/kb/firefox-screenshots) zeigt auch, wie du einen Ausschnitt auswählst.
+
+### Chrome – ein langes PNG ohne Erweiterung erstellen
+
+1. Öffne mit `⌥ + ⌘ + I` die Entwicklertools. Prüfe, ob die Seite durch das angedockte Fenster schmaler geworden ist.
+2. Drücke in den Entwicklertools `⌘ + Umschalt + P` und suche im [Befehlsmenü](https://developer.chrome.com/docs/devtools/command-menu/) nach `screenshot`.
+3. Wähle **Capture full size screenshot**. Öffne das heruntergeladene PNG und prüfe, ob auch die Bilder am Seitenende zu sehen sind.
+
+### Safari – die Seite als PDF sichern
+
+Drücke `⌘ + P` und wähle im Menü **PDF** die Option **Als PDF sichern**. Kontrolliere die Druckvorschau, denn das Drucklayout kann vom Browserfenster abweichen. Für ein einziges langes Bild kannst du die Seite in Firefox öffnen oder den Bereich in Safari mit ScrollShot aufnehmen.
+
+Hast du schon mehrere überlappende Bilder? Im [Online-Tool zum Zusammenfügen von Screenshots](/stitch/) kannst du sie sortieren, die Übergänge prüfen und das Ergebnis als PNG oder JPG herunterladen.
 
 Wenn der Chat auf deinem iPhone geöffnet ist, findest du die Schritte zur Aufnahme und zum Zusammenfügen in der [ScrollShot-Übersicht für iOS](/de/blog/warum-scrollshot-ios-lange-screenshots/).
 
@@ -40,6 +59,36 @@ Wenn der Chat auf deinem iPhone geöffnet ist, findest du die Schritte zur Aufna
 *Ein normales Bildschirmfoto erfasst nur den sichtbaren Ausschnitt. ScrollShot erfasst den kompletten, 765 × 4091 px großen scrollbaren Bereich in einem Bild — und lässt dich anschließend annotieren, per OCR erfassen, übersetzen und schwärzen, ohne die App zu verlassen.*
 
 ---
+
+## Schritt für Schritt: Ein langes Bildschirmfoto mit ScrollShot für Mac machen
+
+Für einen Slack-Thread oder ein Dokument in der Vorschau gehst du so vor.
+
+### 1. ScrollShot installieren
+
+Lade [ScrollShot für Mac](https://mac.scrollshot.work/ScrollShot.dmg) herunter, öffne die DMG-Datei und ziehe die App in den Ordner „Programme“.
+
+![ScrollShot installieren: DMG öffnen und die App in Programme ziehen](/how-to-take-long-scrolling-screenshot-on-mac-2026/img-dmg-install.webp)
+
+### 2. Den Aufnahmebereich auswählen
+
+Starte die Scroll-Aufnahme über die Menüleiste oder das Tastenkürzel. Ziehe einen Rahmen um den Nachrichtenverlauf. Lass die Seitenleiste und das Eingabefeld außerhalb des Rahmens.
+
+### 3. Gleichmäßig scrollen
+
+Scrolle mit dem Trackpad oder Mausrad langsam nach unten. In der Vorschau siehst du, wie das Bild länger wird. Beende die Aufnahme nach der letzten Nachricht.
+
+![Live-Vorschau: ScrollShot setzt beim Scrollen automatisch zusammen, und du siehst das hohe Bild wachsen](/how-to-take-long-scrolling-screenshot-on-mac-2026/img-live-preview.webp)
+
+### 4. Das Ergebnis prüfen
+
+Prüfe an den Übergängen, ob eine Zeile fehlt oder doppelt erscheint. Markiere wichtige Stellen mit Pfeilen und schwärze private Angaben wie E-Mail-Adressen vor dem Teilen.
+
+![Das fertige lange Bildschirmfoto annotieren: Pfeil, Nummer, schwärzen und übersetzen — ohne die App zu verlassen](/how-to-take-long-scrolling-screenshot-on-mac-2026/img-annotation-toolbar.webp)
+
+### 5. Das Bildschirmfoto speichern
+
+Exportiere die Aufnahme als PNG oder kopiere sie in die Zwischenablage, um sie direkt in eine Nachricht einzufügen.
 
 ## Warum macOS nativ kein scrollendes Bildschirmfoto machen kann
 
@@ -130,35 +179,6 @@ Entscheidend ist, wie die überlappenden Bildbereiche zusammenpassen. Unser [tec
 
 ---
 
-## Schritt für Schritt: Ein langes Bildschirmfoto mit ScrollShot für Mac machen
-
-Das ist der Workflow, den ich jetzt für alles nutze.
-
-**1. Installieren (30 Sekunden).**  
-Lade von [`mac.scrollshot.work/ScrollShot.dmg`](https://mac.scrollshot.work/ScrollShot.dmg) herunter, öffne die DMG und ziehe die App in die Programme. Kein Konto, kein Lizenzschlüssel.
-
-![ScrollShot installieren: DMG öffnen und die App in Programme ziehen](/how-to-take-long-scrolling-screenshot-on-mac-2026/img-dmg-install.webp)
-
-**2. Scroll-Erfassung auslösen.**  
-Drücke den Scroll-Erfassungs-Hotkey (oder wähle ihn aus der Menüleiste). Ziehe ein Rechteck um den scrollbaren Bereich — eine Webseite, eine Slack-Spalte, eine PDF-Spalte, was auch immer.
-
-**3. Scrollen.**  
-Scrolle mit dem Trackpad oder Mausrad. ScrollShot setzt live automatisch zusammen; du siehst das hohe Bild in der Vorschau wachsen. Stoppe, wenn du alles erfasst hast.
-
-![Live-Vorschau: ScrollShot setzt beim Scrollen automatisch zusammen, und du siehst das hohe Bild wachsen](/how-to-take-long-scrolling-screenshot-on-mac-2026/img-live-preview.webp)
-
-**4. Ein Bild, schon bearbeitbar.**  
-Wenn du fertig bist, landest du nicht in einem separaten Editor. Dasselbe Fenster lässt dich: Pfeile/Nummern hinzufügen, **den Text per OCR erfassen und inline in über 30 Sprachen übersetzen**, E-Mails/Telefonnummern/API-Schlüssel/Gesichter schwärzen oder automatisch schwärzen, dann als PNG exportieren oder auf einen verschönerten Verlaufs-Hintergrund speichern.
-
-![Das fertige lange Bildschirmfoto annotieren: Pfeil, Nummer, schwärzen und übersetzen — ohne die App zu verlassen](/how-to-take-long-scrolling-screenshot-on-mac-2026/img-annotation-toolbar.webp)
-
-**5. Teilen.**  
-In die Zwischenablage kopieren, in dein S3/Cloud hochladen oder exportieren. Fertig — ohne die App zu verlassen.
-
-Dieser letzte Punkt ist der eigentliche Grund, warum ich gewechselt habe. Mit Shottr habe ich erfasst und dann eine andere App zum Annotieren geöffnet. Mit CleanShot X hätte ich 29 $/Jahr für das Privileg bezahlt. Nach der Scroll-und-Zusammensetzen-Erfassung erledigt ScrollShot Erfassung → Bearbeiten → Übersetzen → Schwärzen → Export in einem Durchgang, kostenlos.
-
----
-
 ## Wann du *keine* Scroll-Erfassungs-App nutzen solltest
 
 Sei ehrlich zum Job:
@@ -195,7 +215,7 @@ Ja — [ScrollShot für Mac](#schritt-für-schritt-ein-langes-bildschirmfoto-mit
 Ja, wenn du eine native Scroll-Erfassungs-App (ScrollShot, Shottr, CleanShot X) auf dem in der Vorschau oder einem Reader geöffneten PDF verwendest. Das eingebaute „Als PDF sichern" liefert ein Dokument, kein Bild.
 
 **Warum hat mein scrollendes Bildschirmfoto doppelte Kopfzeilen?**  
-Die Seite hat ein sticky Element (Chat-Blase, Navigationsleiste, Cookie-Banner), das fix bleibt, während sich der Inhalt scrollt. Schließe oder blenden es vor der Erfassung aus.
+Die Seite hat ein sticky Element (Chat-Blase, Navigationsleiste, Cookie-Banner), das fix bleibt, während sich der Inhalt scrollt. Schließe es oder blende es vor der Erfassung aus.
 
 **In welchem Format sollte ich scrollende Bildschirmfotos speichern?**  
 PNG für Qualität und Transparenz; JPG wenn die Dateigröße wichtig ist und du keine Transparenz brauchst; PDF nur wenn du durchsuchbaren Text benötigst.

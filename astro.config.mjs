@@ -1,4 +1,6 @@
 // @ts-check
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -20,6 +22,14 @@ function rehypeLazyImages() {
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://scrollshot.work',
+	integrations: [{
+		name: 'check-ios-downloads',
+		hooks: {
+			'astro:build:done': ({ dir }) => {
+				execFileSync(process.execPath, ['scripts/check-ios.mjs', fileURLToPath(dir)], { stdio: 'inherit' });
+			},
+		},
+	}],
 	markdown: {
 		remarkPlugins: [remarkMath],
 		rehypePlugins: [rehypeRaw, rehypeKatex, rehypeLazyImages],

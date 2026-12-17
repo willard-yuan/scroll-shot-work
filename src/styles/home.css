@@ -413,6 +413,22 @@
 	text-shadow: 0 0 22px rgba(104, 217, 139, 0.08);
 }
 
+.hero h1.guide-heading {
+	font-size: clamp(2.1rem, 5vw, 4.75rem);
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.hero-guide {
+	display: inline-block;
+	margin-top: 18px;
+	color: var(--ink);
+	font-size: .9375rem;
+	line-height: 1.5;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
 .hero h2 {
 	max-width: 820px;
 	margin-top: 26px;
