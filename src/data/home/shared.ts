@@ -34,7 +34,7 @@ const enWebpAssets = {
 	trim: '/perfect_every_stitch.webp',
 	manual: '/flexible_image_stitching.webp',
 	themes: '/themes_your_way.webp',
-	ogImage: '/scrollshot_app_prview.webp',
+	ogImage: '/scrollshot_app_prview_card.webp',
 };
 
 const createLocalizedPreviewAssets = (directory: string) => ({
