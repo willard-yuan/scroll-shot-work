@@ -70,6 +70,14 @@ const textDirection = lang === 'ar' ? 'rtl' : 'ltr';
 		<meta name="twitter:image:alt" content={imageAlt} />
 		<meta name="generator" content={Astro.generator} />
 		<script is:inline defer src="https://umami.yongyuan.name/script.js" data-website-id="33402641-9a59-4a9a-9609-8715f1a1e174"></script>
+		<!-- Microsoft Clarity: session replay & behavior analytics -->
+		<script is:inline type="text/javascript">
+			(function(c,l,a,r,i,t,y){
+			c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+			t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+			y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+			})(window, document, "clarity", "script", "zvghn9tnak");
+		</script>
 		{!toolPage && <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930467495817442" crossorigin="anonymous"></script>}
 		<title>{title}</title>
 		{jsonLdItems.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
