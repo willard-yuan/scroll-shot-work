@@ -40,7 +40,7 @@ export const enHomeLocale = {
 			'Stop taking, sorting, and cropping dozens of screenshots. For chats, webpages, app screens, and documents, ScrollShot extracts frames from a recording, removes duplicates, matches overlaps, and turns everything into one clean long image.',
 		primaryCta: 'Download for iOS',
 		secondaryCta: 'Download Free for Mac',
-		secondaryCtaHref: 'https://mac.scrollshot.work/ScrollShot.dmg',
+		secondaryCtaHref: '/scrollshot-mac/',
 		secondaryCtaApple: true,
 		videoAria: 'Open ScrollShot English video demo',
 		videoLabel: 'ScrollShot English video demo',

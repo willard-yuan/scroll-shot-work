@@ -162,6 +162,8 @@ import MacDownloadGuide from './MacDownloadGuide.astro';
 			if (link.hostname === 'mac.scrollshot.work' && link.pathname === '/ScrollShot.dmg') {
 				track('download_mac_click', payloadFor(link));
 				window.dispatchEvent(new CustomEvent('scrollshot:mac-download', { detail: payloadFor(link) }));
+			} else if (link.origin === location.origin && link.pathname === '/scrollshot-mac/' && location.pathname !== '/scrollshot-mac/') {
+				track('visit_mac_landing_click', payloadFor(link));
 			} else if (link.origin === location.origin && link.pathname === '/stitch/' && location.pathname !== '/stitch/') {
 				track('try_online_click', payloadFor(link));
 			}

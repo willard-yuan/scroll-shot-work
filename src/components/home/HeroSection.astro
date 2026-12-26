@@ -28,6 +28,7 @@ interface Props {
 const { appStoreUrl, video, videoCover, content } = Astro.props;
 const secondaryHref = content.secondaryCtaHref || video;
 const secondaryIsDark = Boolean(content.secondaryCtaApple);
+const secondaryIsExternal = /^https?:\/\//.test(secondaryHref);
 ---
 
 <section class="hero" id="top">
@@ -45,7 +46,12 @@ const secondaryIsDark = Boolean(content.secondaryCtaApple);
 			</span>
 				{content.primaryCta}
 			</a>
-			<a class={`button button-lg ${secondaryIsDark ? 'button-dark' : 'button-ghost'}`} href={secondaryHref} target="_blank" rel="noopener noreferrer">
+			<a
+				class={`button button-lg ${secondaryIsDark ? 'button-dark' : 'button-ghost'}`}
+				href={secondaryHref}
+				target={secondaryIsExternal ? '_blank' : undefined}
+				rel={secondaryIsExternal ? 'noopener noreferrer' : undefined}
+			>
 				{content.secondaryCtaApple && (
 					<span class="apple-mark" aria-hidden="true">
 						<svg viewBox="0 0 384 512" aria-hidden="true">
