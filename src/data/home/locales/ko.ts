@@ -36,7 +36,7 @@ export const koHomeLocale = {
 		text:
 			'채팅, 웹페이지, 글처럼 긴 내용을 iPhone에서 손쉽게 저장하세요. ScrollShot은 화면 녹화나 여러 장의 사진을 이어 붙여 읽기 좋은 긴 스크린샷을 고화질로 만들어 줍니다.',
 		primaryCta: 'iOS용 다운로드',
-		secondaryCta: 'Mac에서 무료 체험',
+		secondaryCta: 'Mac 무료 다운로드',
 		secondaryCtaHref: 'https://mac.scrollshot.work/ScrollShot.dmg',
 		secondaryCtaApple: true,
 		videoAria: 'ScrollShot 데모 영상 열기',
@@ -83,7 +83,7 @@ export const koHomeLocale = {
 		pricing: {
 			kicker: '요금',
 			title: '단순하고 알기 쉬운 가격',
-			description: 'Mac은 무료로 사용할 수 있습니다. Pro에서는 화면 녹화 기반 자동 합성, 동영상 합성, 모든 테마, 향후 고급 기능을 사용할 수 있습니다. 실제 가격은 App Store에서 확인할 수 있습니다.',
+			description: 'Mac 버전은 체험 기간, 계정, 라이선스 키 없이 영구 무료입니다. iPhone Pro는 화면 녹화 기반 자동 합성, 동영상 합성, 모든 테마 및 향후 고급 기능을 제공합니다.',
 		},
 		faq: {
 			kicker: 'FAQ',
@@ -184,7 +184,7 @@ export const koHomeLocale = {
 		{
 			name: 'iPhone',
 			price: 'Pro',
-			subtitle: '한 번의 키로 페이지 전체 캡처',
+			subtitle: 'iPhone 화면 녹화에서 자동으로 긴 스크린샷 생성',
 			features: [
 				'가장 빠른 자동 워크플로우 해제',
 				'화면 녹화에서 자동 합성',
@@ -202,22 +202,23 @@ export const koHomeLocale = {
 		{
 			name: 'Mac',
 			price: 'Free',
-			subtitle: '한 번의 키로 페이지 전체 캡처',
+			isFree: true,
+			subtitle: 'macOS 영구 무료 · 계정 불필요',
 			features: [
 				'자동 합성 긴 스크린샷, 최대 30,000px',
 				'내장 OCR, 30개 이상 언어 즉석 번역',
 				'19개 이상의 주석 도구, 모두 네이티브',
 				'앱을 벗어나지 않고 동영상 녹화 및 편집',
 			],
-			badge: '무료 체험',
+			badge: '영구 무료',
 			button: {
-				label: '무료 체험판 다운로드',
+				label: 'Mac 무료 다운로드',
 				href: 'https://mac.scrollshot.work/ScrollShot.dmg',
 				style: 'dark',
 			},
 		},
 	],
-	pricingNote: 'Pro의 정확한 가격, 구독 또는 일괄 구매 옵션은 App Store에서 확인할 수 있습니다. 업그레이드 전에 무료 수동 이어붙이기부터 시작할 수 있습니다.',
+	pricingNote: 'ScrollShot Mac 버전은 기간 제한 없이 영구 무료입니다. iPhone Pro의 정확한 가격, 구독 또는 평생 구매 옵션은 App Store에서 확인할 수 있으며, 업그레이드 전에 무료 수동 이어붙이기부터 시작할 수 있습니다.',
 	pricingButtonLabel: 'ScrollShot 받기',
 	faqs: [
 		['ScrollShot은 iOS 기본 스크린샷과 무엇이 다른가요?', 'iOS 기본 스크린샷은 현재 화면만 저장합니다. ScrollShot은 스크롤되는 긴 콘텐츠를 위해 화면 녹화나 여러 장의 스크린샷을 긴 이미지 한 장으로 만들고, 이음새 조정, 스크롤바 정리, PDF 공유까지 지원합니다.'],
@@ -234,6 +235,7 @@ export const koHomeLocale = {
 		['지원 언어는 무엇인가요?', '앱은 영어, 중국어, 일본어, 한국어, 독일어, 프랑스어, 스페인어 등 여러 언어 설정을 지원합니다.'],
 		['Android도 지원하나요?', '이 웹사이트에서는 iOS 버전을 소개하고 있으며, 현재 Android 지원은 안내하고 있지 않습니다.'],
 		['어디에서 다운로드할 수 있나요?', '페이지 상단이나 첫 화면의 설치 버튼을 누르면 App Store의 ScrollShot 페이지를 열 수 있습니다.'],
+		['ScrollShot Mac 버전은 영구 무료인가요?', '네. ScrollShot Mac 버전은 체험 기간, 계정 가입, 라이선스 키 없이 완전히 무료로 다운로드하여 사용할 수 있습니다.'],
 	],
 	finalCta: {
 		kicker: 'Download',

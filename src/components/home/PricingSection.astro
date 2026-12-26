@@ -4,6 +4,7 @@ import SectionHeading from './SectionHeading.astro';
 interface Plan {
 	name: string;
 	price: string;
+	isFree?: boolean;
 	subtitle: string;
 	features: string[];
 	featured?: boolean;
@@ -51,7 +52,7 @@ const { heading, plans, appStoreUrl, buttonLabel, note } = Astro.props;
 						<span class="price-card-device-name">{plan.name}</span>
 						{plan.badge && <span class="price-card-badge">{plan.badge}</span>}
 					</div>
-					<h3 class:list={['price-card-price', plan.price === 'Free' && 'price-free']}>{plan.price}</h3>
+					<h3 class:list={['price-card-price', (plan.isFree || plan.price === 'Free') && 'price-free']}>{plan.price}</h3>
 					<p class="price-card-subtitle">{plan.subtitle}</p>
 				</div>
 				<ul class="price-card-features">

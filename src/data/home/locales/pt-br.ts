@@ -36,7 +36,7 @@ export const ptBrHomeLocale = {
 		text:
 			'Salve conversas, páginas web, artigos e telas de apps como imagens longas e nítidas. O ScrollShot junta gravações e screenshots para exportar o conteúdo completo em alta qualidade.',
 		primaryCta: 'Baixar para iOS',
-		secondaryCta: 'Experimentar grátis no Mac',
+		secondaryCta: 'Baixar grátis para Mac',
 		secondaryCtaHref: 'https://mac.scrollshot.work/ScrollShot.dmg',
 		secondaryCtaApple: true,
 		videoAria: 'Abrir vídeo de demonstração do ScrollShot',
@@ -83,7 +83,7 @@ export const ptBrHomeLocale = {
 		pricing: {
 			kicker: 'Preços',
 			title: 'Preço simples e transparente',
-			description: 'Mac é grátis. O Pro desbloqueia a montagem automática por gravação, montagem de vídeo, todos os temas e recursos avançados futuros.',
+			description: 'O ScrollShot para Mac é grátis para sempre — sem período de teste, sem conta e sem chave de licença. O iPhone Pro desbloqueia a montagem automática por gravação, montagem de vídeo, todos os temas e recursos avançados futuros.',
 		},
 		faq: {
 			kicker: 'FAQ',
@@ -200,7 +200,7 @@ export const ptBrHomeLocale = {
 		{
 			name: 'iPhone',
 			price: 'Pro',
-			subtitle: 'Capture uma página inteira com um toque',
+			subtitle: 'Montagem automática a partir de gravações de tela do iPhone',
 			features: [
 				'Desbloqueie o fluxo automático mais rápido',
 				'Montagem automática a partir de gravações',
@@ -218,22 +218,23 @@ export const ptBrHomeLocale = {
 		{
 			name: 'Mac',
 			price: 'Free',
-			subtitle: 'Capture uma página inteira com um toque',
+			isFree: true,
+			subtitle: 'Grátis para sempre no macOS · Sem conta',
 			features: [
 				'Captura de scroll auto-montada — até 30.000 px',
 				'OCR + tradução para 30+ idiomas, na hora',
 				'19+ ferramentas de anotação, todas nativas',
 				'Gravar e editar vídeo sem sair do aplicativo',
 			],
-			badge: 'Teste grátis',
+			badge: 'Grátis para sempre',
 			button: {
-				label: 'Baixar versão de teste grátis',
+				label: 'Baixar grátis para Mac',
 				href: 'https://mac.scrollshot.work/ScrollShot.dmg',
 				style: 'dark',
 			},
 		},
 	],
-	pricingNote: 'Os preços exatos do Pro, opções de assinatura ou compra definitiva são mostrados na App Store. Você pode começar com a montagem manual gratuita antes de fazer o upgrade.',
+	pricingNote: 'O ScrollShot para Mac é gratuito permanentemente, sem limite de tempo. Os preços exatos do iPhone Pro, opções de assinatura ou compra definitiva são mostrados na App Store, e você pode começar com a montagem manual gratuita.',
 	pricingButtonLabel: 'Obter o ScrollShot',
 	faqs: [
 		['Como o ScrollShot é diferente dos screenshots do sistema?', 'Os screenshots do iOS capturam apenas a tela atual. O ScrollShot foi feito para conteúdos que rolam, transformando uma gravação ou vários screenshots em uma imagem longa com ajuste fino, limpeza de barras de rolagem e compartilhamento em PDF.'],
@@ -250,6 +251,7 @@ export const ptBrHomeLocale = {
 		['Quais idiomas são compatíveis?', 'O app inclui configurações multilíngues, com inglês, chinês, japonês, coreano, alemão, francês, português, espanhol e outros idiomas.'],
 		['Há suporte para Android?', 'Este site apresenta a versão para iOS e não promete suporte para Android.'],
 		['Onde posso baixar?', 'Use os botões de instalação desta página para abrir o ScrollShot na App Store.'],
+		['O ScrollShot para Mac é realmente grátis para sempre?', 'Sim. O ScrollShot para Mac é totalmente gratuito para baixar e usar, sem período de teste, sem conta e sem chave de licença.'],
 	],
 	finalCta: {
 		kicker: 'Download',

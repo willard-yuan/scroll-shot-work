@@ -23,6 +23,10 @@ let editing: Analysis | null = null, selectedJoin = 1, previewRevision = 0;
 let editedJoins = new Set<number>(), reviewed = new Set<number>();
 let disposed = false;
 const announce = (message = '') => { $('feedback').textContent = message; };
+const trackStitch = (name: string, payload: Record<string, string | number | boolean>) => {
+  const umami = (window as Window & { umami?: { track: (n: string, p: Record<string, string | number | boolean>) => void } }).umami;
+  if (umami?.track) umami.track(name, { page: 'stitch', path: window.location.pathname, ...payload });
+};
 const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 const friendlyError = (error: unknown) => error instanceof Error ? error.message : 'Something went wrong. Please try again.';
 const needsReview = (i: number) => !!analysis && !reviewed.has(i) && !!(analysis.items[i].lowConfidence || analysis.items[i].noOverlap);
@@ -123,7 +127,7 @@ async function confirmChange(message: string) {
 }
 $('confirm-no').onclick = () => $<HTMLDialogElement>('confirm-dialog').close('no');
 $('confirm-yes').onclick = () => $<HTMLDialogElement>('confirm-dialog').close('yes');
-async function addFiles(files: File[]) {
+async function addFiles(files: File[], source: 'upload' | 'drop' | 'sample' = 'upload') {
   if (busy || !files.length) return;
   if (!(await confirmChange('Adding screenshots will recalculate the joins and replace your manual adjustments.'))) return;
   if (files.length + entries.length > 40 || [...entries.map(e => e.file), ...files].reduce((n, file) => n + file.size, 0) > 150 * 1024 * 1024) {
@@ -142,6 +146,9 @@ async function addFiles(files: File[]) {
         entry.error = file.type && !file.type.startsWith('image/') ? 'Not an image. Please remove this file.' : 'Could not open this image. Try a PNG or JPG version.';
       }
       progress({ stage: 'preprocess', completed: index + 1, total: files.length }); redrawList();
+    }
+    if (!signal.aborted && entries.length > 0) {
+      trackStitch('stitch_files_added', { count: entries.length, source });
     }
     announce(signal.aborted ? 'Import canceled. Completed screenshots have been kept.' : `${entries.length} screenshots added. Check their order before stitching.`);
   } finally { controller = null; setBusy(false); }
@@ -185,7 +192,7 @@ list.addEventListener('dragend', () => { dragging = null; });
 const workspace = $('workspace');
 workspace.addEventListener('dragover', e => { if (e.dataTransfer?.types.includes('Files')) { e.preventDefault(); $('dropzone').classList.add('dragover'); } });
 workspace.addEventListener('dragleave', e => { if (!workspace.contains(e.relatedTarget as Node)) $('dropzone').classList.remove('dragover'); });
-workspace.addEventListener('drop', e => { $('dropzone').classList.remove('dragover'); if (e.dataTransfer?.files.length) { e.preventDefault(); void addFiles(Array.from(e.dataTransfer.files)); } });
+workspace.addEventListener('drop', e => { $('dropzone').classList.remove('dragover'); if (e.dataTransfer?.files.length) { e.preventDefault(); void addFiles(Array.from(e.dataTransfer.files), 'drop'); } });
 // Prevent an accidental file drop outside the workspace from navigating away.
 window.addEventListener('dragover', e => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); });
 window.addEventListener('drop', e => { if (e.dataTransfer?.files.length) e.preventDefault(); });
@@ -233,7 +240,9 @@ async function stitchImages() {
     const output = await render(next, { ...options, signal, onProgress: progress });
     if (signal.aborted || disposed) return;
     analysis = next; baseline = next.items.map(item => ({ ...item.offs })); manual = false; reviewed.clear();
-    showResult(output); announce('Your long screenshot is ready. Check the joins before downloading.');
+    showResult(output);
+    trackStitch('stitch_completed', { count: entries.length, width: output.width, height: output.height, format: output.blob.type === 'image/png' ? 'png' : 'jpg' });
+    announce('Your long screenshot is ready. Check the joins before downloading.');
   } catch (error) { announce(signal.aborted ? 'Stitching canceled. Your screenshots and previous result are still available.' : friendlyError(error)); }
   finally { controller = null; setBusy(false); }
 }
@@ -253,7 +262,17 @@ for (const field of [format, widthField, sizeField, quality]) field.addEventList
 });
 function shareFile() { return result ? new File([result.blob], download.download, { type: result.blob.type }) : null; }
 function canShare() { const file = shareFile(); try { return !!file && !!navigator.canShare?.({ files: [file] }); } catch { return false; } }
-$('share').onclick = async () => { const file = shareFile(); if (!file || !canShare()) return; try { await navigator.share({ files: [file], title: 'My long screenshot' }); } catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) announce('Sharing is unavailable. Use Download to save your image.'); } };
+download.addEventListener('click', () => {
+  if (!result) return;
+  trackStitch('stitch_export_success', {
+    method: 'download',
+    count: entries.length,
+    width: result.width,
+    height: result.height,
+    format: result.blob.type === 'image/png' ? 'png' : 'jpg',
+  });
+});
+$('share').onclick = async () => { const file = shareFile(); if (!file || !canShare()) return; try { await navigator.share({ files: [file], title: 'My long screenshot' }); if (result) trackStitch('stitch_export_success', { method: 'share', count: entries.length, width: result.width, height: result.height, format: result.blob.type === 'image/png' ? 'png' : 'jpg' }); } catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) announce('Sharing is unavailable. Use Download to save your image.'); } };
 function applyZoom() { if (!result) return; const fitted = Math.max(200, viewport.clientWidth - (innerWidth <= 680 ? 40 : 60)); stage.style.width = `${zoom === null ? Math.min(fitted, result.width) : result.width * zoom}px`; }
 $('fit').onclick = () => { zoom = null; applyZoom(); };
 $('actual').onclick = () => { zoom = 1; applyZoom(); };
@@ -398,7 +417,7 @@ $('example').onclick = async () => {
       files.push(new File([blob], `weekend-${i + 1}.png`, { type: 'image/png', lastModified: i + 1 }));
     }
     setBusy(false);
-    await addFiles(files);
+    await addFiles(files, 'sample');
     if (entries.length === 3 && entries.every(entry => entry.prepared)) {
       announce('Three example screenshots added. Select Stitch Screenshots to try it.');
       $('stitch').focus({ preventScroll: true });

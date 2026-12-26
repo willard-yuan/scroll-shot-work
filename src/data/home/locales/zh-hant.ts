@@ -37,7 +37,7 @@ export const zhHantHomeLocale = {
 		text:
 			'讓 iPhone 長截圖更簡單。無論是保存聊天紀錄、網頁內容、文章還是 App 頁面，ScrollShot 都能幫你快速產生清晰完整的長圖。',
 		primaryCta: '下載 iOS 版',
-		secondaryCta: '免費試用 Mac 版',
+		secondaryCta: '免費下載 Mac 版',
 		secondaryCtaHref: 'https://mac.scrollshot.work/ScrollShot.dmg',
 		secondaryCtaApple: true,
 		videoAria: '開啟 ScrollShot 中文影片示範',
@@ -84,7 +84,7 @@ export const zhHantHomeLocale = {
 		pricing: {
 			kicker: '價格',
 			title: '簡單清楚的價格',
-			description: 'Mac 免費使用。Pro 解鎖錄影自動拼接、影片拼接、全部主題和後續高級功能。',
+			description: 'Mac 版永久免費，無需試用、無需帳號、無需授權金鑰。iPhone Pro 解鎖錄影自動拼接、影片拼接、全部主題與後續進階功能。',
 		},
 		faq: {
 			kicker: '常見問題',
@@ -185,7 +185,7 @@ export const zhHantHomeLocale = {
 		{
 			name: 'iPhone',
 			price: 'Pro',
-			subtitle: '一鍵截取整個頁面',
+			subtitle: 'iPhone 錄影自動拼接長圖',
 			features: [
 				'解鎖最快速的自動工作流',
 				'錄影內容自動拼接',
@@ -203,22 +203,23 @@ export const zhHantHomeLocale = {
 		{
 			name: 'Mac',
 			price: 'Free',
-			subtitle: '一鍵截取整個頁面',
+			isFree: true,
+			subtitle: 'macOS 永久免費 · 無需帳號',
 			features: [
 				'自動拼接長截圖，最長 30,000 像素',
 				'內建 OCR，支援 30+ 語言就地翻譯',
 				'19+ 標註工具，全部原生',
 				'錄製與剪輯影片，無需離開 App',
 			],
-			badge: '免費試用',
+			badge: '永久免費',
 			button: {
-				label: '下載免費試用版',
+				label: '免費下載 Mac 版',
 				href: 'https://mac.scrollshot.work/ScrollShot.dmg',
 				style: 'dark',
 			},
 		},
 	],
-	pricingNote: 'Pro 的具體價格、訂閱或買斷形式以 App Store 實際顯示為準；你可以先免費使用手動拼接，再決定是否升級。',
+	pricingNote: 'ScrollShot Mac 版永久免費，無時長或次數限制。iPhone Pro 的具體價格、訂閱或買斷形式以 App Store 實際顯示為準；你可以先免費使用手動拼接，再決定是否升級。',
 	pricingButtonLabel: '取得 ScrollShot',
 	faqs: [
 		['ScrollShot 和系統截圖有什麼不同？', '系統截圖適合目前畫面。ScrollShot 面向滾動內容，可以把錄影或多張截圖合成一張長圖，並提供微調、捲動條清理和 PDF 分享。'],
@@ -235,6 +236,7 @@ export const zhHantHomeLocale = {
 		['支援哪些語言？', 'App 已支援多語言設定，包括英文、中文、日文、韓文、德文、法文、西班牙文等多種語言。'],
 		['是否支援 Android？', '目前官網展示的是 iOS 版本能力，不承諾 Android 支援。'],
 		['下載連結在哪裡？', '點擊頁面頂部或首屏的安裝按鈕，會跳轉到 App Store 頁面。'],
+		['ScrollShot Mac 版是永久免費的嗎？', '是的。ScrollShot Mac 版完全免費下載與使用，沒有試用期限制，無需註冊帳號，也無需授權金鑰。'],
 	],
 	finalCta: {
 		kicker: 'Download',

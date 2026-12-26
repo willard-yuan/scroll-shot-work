@@ -36,7 +36,7 @@ export const viHomeLocale = {
 		text:
 			'Lưu cuộc trò chuyện, trang web, bài viết và màn hình ứng dụng thành ảnh dài sắc nét. ScrollShot ghép bản ghi màn hình và ảnh chụp để xuất toàn bộ nội dung ở chất lượng cao.',
 		primaryCta: 'Tải cho iOS',
-		secondaryCta: 'Dùng thử miễn phí trên Mac',
+		secondaryCta: 'Tải miễn phí cho Mac',
 		secondaryCtaHref: 'https://mac.scrollshot.work/ScrollShot.dmg',
 		secondaryCtaApple: true,
 		videoAria: 'Mở video demo ScrollShot',
@@ -83,7 +83,7 @@ export const viHomeLocale = {
 		pricing: {
 			kicker: 'Giá',
 			title: 'Mức giá đơn giản, minh bạch',
-			description: 'Mac miễn phí. Pro mở khóa ghép tự động từ bản ghi màn hình, ghép video, toàn bộ chủ đề và các tính năng nâng cao trong tương lai.',
+			description: 'ScrollShot cho Mac miễn phí vĩnh viễn — không giới hạn dùng thử, không cần tài khoản hay khóa bản quyền. iPhone Pro mở khóa ghép tự động từ bản ghi màn hình, ghép video, toàn bộ chủ đề và các tính năng nâng cao trong tương lai.',
 		},
 		faq: {
 			kicker: 'FAQ',
@@ -200,7 +200,7 @@ export const viHomeLocale = {
 		{
 			name: 'iPhone',
 			price: 'Pro',
-			subtitle: 'Chụp toàn bộ trang chỉ với một phím',
+			subtitle: 'Tự động ghép ảnh dài từ bản ghi màn hình iPhone',
 			features: [
 				'Mở khóa quy trình tự động nhanh nhất',
 				'Tự động ghép từ bản ghi màn hình',
@@ -218,22 +218,23 @@ export const viHomeLocale = {
 		{
 			name: 'Mac',
 			price: 'Free',
-			subtitle: 'Chụp toàn bộ trang chỉ với một phím',
+			isFree: true,
+			subtitle: 'Miễn phí vĩnh viễn trên macOS · Không cần tài khoản',
 			features: [
 				'Ảnh cuộn tự động ghép — tối đa 30.000px',
 				'OCR + dịch sang 30+ ngôn ngữ, ngay tại chỗ',
 				'Hơn 19 công cụ chú thích, tất cả nguyên bản',
 				'Quay và chỉnh sửa video không cần rời ứng dụng',
 			],
-			badge: 'Dùng thử miễn phí',
+			badge: 'Miễn phí vĩnh viễn',
 			button: {
-				label: 'Tải bản dùng thử miễn phí',
+				label: 'Tải miễn phí cho Mac',
 				href: 'https://mac.scrollshot.work/ScrollShot.dmg',
 				style: 'dark',
 			},
 		},
 	],
-	pricingNote: 'Giá Pro chính xác, các tùy chọn mua theo gói hoặc vĩnh viễn được hiển thị trên App Store. Bạn có thể bắt đầu với ghép thủ công miễn phí trước khi nâng cấp.',
+	pricingNote: 'ScrollShot cho Mac miễn phí vĩnh viễn và không giới hạn thời gian. Giá iPhone Pro chính xác, các tùy chọn mua theo gói hoặc vĩnh viễn được hiển thị trên App Store, và bạn có thể bắt đầu với ghép thủ công miễn phí.',
 	pricingButtonLabel: 'Tải ScrollShot',
 	faqs: [
 		['ScrollShot khác gì so với ảnh chụp màn hình hệ thống?', 'Ảnh chụp màn hình iOS chỉ lưu phần đang hiển thị. ScrollShot được thiết kế cho nội dung có thể cuộn: biến một bản ghi màn hình hoặc nhiều ảnh chụp thành một ảnh dài, có tinh chỉnh đường ghép, làm sạch thanh cuộn và chia sẻ PDF.'],
@@ -250,6 +251,7 @@ export const viHomeLocale = {
 		['Ứng dụng hỗ trợ những ngôn ngữ nào?', 'Ứng dụng có cài đặt đa ngôn ngữ, bao gồm tiếng Anh, tiếng Trung, tiếng Nhật, tiếng Hàn, tiếng Đức, tiếng Pháp, tiếng Tây Ban Nha, tiếng Bồ Đào Nha, tiếng Việt và nhiều ngôn ngữ khác.'],
 		['Có phiên bản Android không?', 'Trang web này giới thiệu phiên bản iOS và không cam kết hỗ trợ Android.'],
 		['Tôi có thể tải ở đâu?', 'Dùng các nút cài đặt trên trang này để mở ScrollShot trong App Store.'],
+		['ScrollShot cho Mac có miễn phí vĩnh viễn không?', 'Có. ScrollShot cho Mac hoàn toàn miễn phí để tải xuống và sử dụng, không có thời hạn dùng thử, không cần tài khoản hay khóa bản quyền.'],
 	],
 	finalCta: {
 		kicker: 'Tải xuống',

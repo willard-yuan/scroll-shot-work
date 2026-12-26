@@ -37,7 +37,7 @@ export const jaHomeLocale = {
 		text:
 			'チャット、Webページ、記事などの長い内容をiPhoneでかんたんに保存。ScrollShotは画面収録や複数の写真をつなぎ、読みやすい長いスクリーンショットを高画質で書き出します。',
 		primaryCta: 'iOS版をダウンロード',
-		secondaryCta: 'Mac 版を無料試用',
+		secondaryCta: 'Mac 版を無料ダウンロード',
 		secondaryCtaHref: 'https://mac.scrollshot.work/ScrollShot.dmg',
 		secondaryCtaApple: true,
 		videoAria: 'ScrollShotのデモ動画を開く',
@@ -84,7 +84,7 @@ export const jaHomeLocale = {
 		pricing: {
 			kicker: '料金',
 			title: 'わかりやすい料金体系',
-			description: 'Macは無料でご利用いただけます。Proでは画面収録からの自動合成、動画からの合成、全テーマ、今後の高度な機能が使えます。',
+			description: 'Mac 版は永久無料です。試用期間、アカウント登録、ライセンスキーは不要です。iPhone Pro では画面収録からの自動合成、動画合成、全テーマ、今後の高度な機能が利用できます。',
 		},
 		faq: {
 			kicker: 'FAQ',
@@ -185,7 +185,7 @@ export const jaHomeLocale = {
 		{
 			name: 'iPhone',
 			price: 'Pro',
-			subtitle: 'ワンキーでページ全体をキャプチャ',
+			subtitle: 'iPhone の画面収録から自動で長スクショを作成',
 			features: [
 				'最速の自動ワークフローを解放',
 				'画面収録からの自動合成',
@@ -203,22 +203,23 @@ export const jaHomeLocale = {
 		{
 			name: 'Mac',
 			price: 'Free',
-			subtitle: 'ワンキーでページ全体をキャプチャ',
+			isFree: true,
+			subtitle: 'macOS で永久無料・アカウント不要',
 			features: [
 				'自動合成の長スクショ、最大 30,000px',
 				'内蔵 OCR、30以上の言語をその場で翻訳',
 				'19種以上の注釈ツール、すべてネイティブ',
 				'アプリを離れずに動画の録画と編集',
 			],
-			badge: '無料トライアル',
+			badge: '永久無料',
 			button: {
-				label: '無料試用版をダウンロード',
+				label: 'Mac 版を無料ダウンロード',
 				href: 'https://mac.scrollshot.work/ScrollShot.dmg',
 				style: 'dark',
 			},
 		},
 	],
-	pricingNote: 'Proの正確な価格、サブスクリプションまたは買い切りオプションはApp Storeでご確認ください。無料の手動結合で始めてから、アップグレードを検討いただけます。',
+	pricingNote: 'ScrollShot Mac 版は期限なしで永久無料です。iPhone Pro の正確な価格、サブスクリプションまたは買い切りオプションは App Store でご確認ください。無料の手動結合から始めてアップグレードを検討いただけます。',
 	pricingButtonLabel: 'ScrollShotを入手',
 	faqs: [
 		['ScrollShotはiOS標準のスクリーンショットと何が違いますか？', 'iOS標準のスクリーンショットは表示中の画面を保存するものです。ScrollShotはスクロールする長い内容向けに、画面収録や複数のスクショを1枚の長い画像へまとめ、つなぎ目の調整、スクロールバーの整理、PDF共有まで対応します。'],
@@ -235,6 +236,7 @@ export const jaHomeLocale = {
 		['対応言語は何ですか？', 'アプリは英語、中国語、日本語、韓国語、ドイツ語、フランス語、スペイン語など複数の言語設定に対応しています。'],
 		['Android版はありますか？', 'このサイトで紹介しているのはiOS版です。現時点ではAndroid対応を案内していません。'],
 		['どこからダウンロードできますか？', 'ページ上部やファーストビューのインストールボタンから、App StoreのScrollShotページを開けます。'],
+		['ScrollShot Mac 版は本当に永久無料ですか？', 'はい。ScrollShot Mac 版は試用期間やアカウント登録、ライセンスキーなしで完全に無料でダウンロード・利用できます。'],
 	],
 	finalCta: {
 		kicker: 'Download',

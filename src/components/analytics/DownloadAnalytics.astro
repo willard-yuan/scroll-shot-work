@@ -1,11 +1,15 @@
 ---
 import DownloadQr from './DownloadQr.astro';
+import MacDownloadGuide from './MacDownloadGuide.astro';
 ---
 <DownloadQr lang={Astro.props.lang} />
+<MacDownloadGuide lang={Astro.props.lang} />
 <script is:inline>
 	(() => {
 		const selector = 'a[data-download-ios], a[href*="apps.apple.com"]';
+		const macSelector = 'a[href*="mac.scrollshot.work/ScrollShot.dmg"]';
 		const wiredClicks = new WeakSet();
+		const observedImpressions = new WeakSet();
 
 		// Session-level impression dedup: same placement+path fires only once per session
 		const SESSION_KEY = '__ss_dl_impressions';
@@ -41,12 +45,23 @@ import DownloadQr from './DownloadQr.astro';
 			return 'app_store_link';
 		};
 
+		const detectOs = () => {
+			const ua = navigator.userAgent || '';
+			if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+			if (/Macintosh|Mac OS X/i.test(ua)) return 'macos';
+			if (/Windows/i.test(ua)) return 'windows';
+			if (/Android/i.test(ua)) return 'android';
+			if (/Linux/i.test(ua)) return 'linux';
+			return 'other';
+		};
+
 		const payloadFor = (link) => ({
 			locale: link.dataset.downloadLocale || document.documentElement.lang || 'unknown',
 			page: link.dataset.downloadPage || pageType(),
 			placement: placementFor(link),
 			label: link.dataset.downloadLabel || link.textContent.replace(/\s+/g, ' ').trim() || 'Download for iOS',
 			campaign: new URL(link.href).searchParams.get('ct') || document.body.dataset.campaign,
+			os: detectOs(),
 			href: link.href,
 			path: window.location.pathname,
 		});
@@ -62,13 +77,13 @@ import DownloadQr from './DownloadQr.astro';
 			}
 		};
 
-		const trackImpression = (link) => {
+		const trackImpression = (link, eventName = 'download_ios_impression') => {
 			const payload = payloadFor(link);
-			const key = `${payload.placement}|${payload.path}`;
+			const key = `${eventName}|${payload.placement}|${payload.path}`;
 			if (seenKeys.has(key)) return;
 			seenKeys.add(key);
 			persistKeys();
-			track('download_ios_impression', payload);
+			track(eventName, payload);
 		};
 
 		const normalizeLink = (link) => {
@@ -81,6 +96,9 @@ import DownloadQr from './DownloadQr.astro';
 
 		const links = () =>
 			Array.from(document.querySelectorAll(selector)).filter((link) => link.hostname === 'apps.apple.com' && /\/id6760192003\/?$/.test(link.pathname));
+
+		const macLinks = () =>
+			Array.from(document.querySelectorAll(macSelector)).filter((link) => link.hostname === 'mac.scrollshot.work' && link.pathname === '/ScrollShot.dmg');
 
 		const wireClicks = () => {
 			links().forEach((link) => {
@@ -95,10 +113,18 @@ import DownloadQr from './DownloadQr.astro';
 		};
 
 		const observeImpressions = () => {
-			const candidates = links();
+			const iosCandidates = links().filter((link) => !observedImpressions.has(link));
+			const macCandidates = macLinks().filter((link) => !observedImpressions.has(link));
 
 			if (!('IntersectionObserver' in window)) {
-				candidates.forEach(trackImpression);
+				iosCandidates.forEach((link) => {
+					observedImpressions.add(link);
+					trackImpression(link, 'download_ios_impression');
+				});
+				macCandidates.forEach((link) => {
+					observedImpressions.add(link);
+					trackImpression(link, 'download_mac_impression');
+				});
 				return;
 			}
 
@@ -106,14 +132,22 @@ import DownloadQr from './DownloadQr.astro';
 				(entries) => {
 					entries.forEach((entry) => {
 						if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
-						trackImpression(entry.target);
-						observer.unobserve(entry.target);
+						const target = entry.target;
+						const eventName =
+							target.hostname === 'mac.scrollshot.work'
+								? 'download_mac_impression'
+								: 'download_ios_impression';
+						trackImpression(target, eventName);
+						observer.unobserve(target);
 					});
 				},
 				{ threshold: [0.5] },
 			);
 
-			candidates.forEach((link) => observer.observe(link));
+			[...iosCandidates, ...macCandidates].forEach((link) => {
+				observedImpressions.add(link);
+				observer.observe(link);
+			});
 		};
 
 		const refresh = () => {
@@ -126,6 +160,7 @@ import DownloadQr from './DownloadQr.astro';
 			if (!link) return;
 			if (link.hostname === 'mac.scrollshot.work' && link.pathname === '/ScrollShot.dmg') {
 				track('download_mac_click', payloadFor(link));
+				window.dispatchEvent(new CustomEvent('scrollshot:mac-download', { detail: payloadFor(link) }));
 			} else if (link.origin === location.origin && link.pathname === '/stitch/' && location.pathname !== '/stitch/') {
 				track('try_online_click', payloadFor(link));
 			}

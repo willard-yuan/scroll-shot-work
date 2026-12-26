@@ -38,7 +38,7 @@ export const zhHomeLocale = {
 		text:
 			'无需一张张截图、手动排序和反复裁剪。保存聊天记录、网页、App 页面和文档时，ScrollShot 会自动抽帧、去重、匹配并拼成一张清晰长图。',
 		primaryCta: 'iOS 版下载',
-		secondaryCta: '免费使用 Mac 版',
+		secondaryCta: '免费下载 Mac 版',
 		secondaryCtaHref: 'https://mac.scrollshot.work/ScrollShot.dmg',
 		secondaryCtaApple: true,
 		videoAria: '打开 ScrollShot 中文视频演示',
@@ -75,7 +75,7 @@ export const zhHomeLocale = {
 		pricing: {
 			kicker: '价格',
 			title: '简单清晰的价格',
-			description: 'Mac 免费使用。Pro 解锁录屏自动拼接、视频拼接、全部主题和后续高级功能。',
+			description: 'Mac 版永久免费，无需试用、无需账号、无需激活码。iPhone Pro 解锁录屏自动拼接、视频拼接、全部主题和后续高级功能。',
 		},
 		faq: {
 			kicker: '常见问题',
@@ -187,7 +187,7 @@ export const zhHomeLocale = {
 		{
 			name: 'iPhone',
 			price: 'Pro',
-			subtitle: '一键截取整个页面',
+			subtitle: 'iPhone 录屏自动拼接长图',
 			features: [
 				'解锁最快速的自动工作流',
 				'录屏内容自动拼接',
@@ -205,22 +205,23 @@ export const zhHomeLocale = {
 		{
 			name: 'Mac',
 			price: 'Free',
-			subtitle: '一键截取整个页面',
+			isFree: true,
+			subtitle: 'macOS 永久免费 · 无需账号',
 			features: [
 				'自动拼接长截图，最长 30,000 像素',
 				'内置 OCR，支持 30+ 语言就地翻译',
 				'19+ 标注工具，全部原生',
 				'录制与剪辑视频，无需离开应用',
 			],
-			badge: '免费试用',
+			badge: '永久免费',
 			button: {
-				label: '下载免费试用版',
+				label: '免费下载 Mac 版',
 				href: 'https://mac.scrollshot.work/ScrollShot.dmg',
 				style: 'dark',
 			},
 		},
 	],
-	pricingNote: 'Pro 的具体价格、订阅或买断形式以 App Store 实际展示为准；你可以先免费使用手动拼接，再决定是否升级。',
+	pricingNote: 'ScrollShot Mac 版永久免费，无时长或次数限制。iPhone Pro 的具体价格、订阅或买断形式以 App Store 实际展示为准；你也可以先免费使用手动拼接，再决定是否升级。',
 	pricingButtonLabel: '获取 ScrollShot',
 	faqs: [
 		['ScrollShot 和系统截图有什么区别？', '系统截图适合当前屏幕。ScrollShot 面向滚动内容，可以把录屏或多张截图合成一张长图，并提供微调、滚动条清理和 PDF 分享。'],
@@ -237,6 +238,7 @@ export const zhHomeLocale = {
 		['支持哪些语言？', 'App 已支持多语言设置，包括英文、中文、日文、韩文、德文、法文、西班牙文等多种语言。'],
 		['是否支持 Android？', '当前官网展示的是 iOS 版本能力，不承诺 Android 支持。'],
 		['下载链接在哪里？', '点击页面顶部或首屏的安装按钮，会跳转到 App Store 页面。'],
+		['ScrollShot Mac 版是永久免费的吗？', '是的。ScrollShot Mac 版完全免费下载和使用，没有试用期限制，无需注册账号，也无需激活码。'],
 	],
 	finalCta: {
 		kicker: 'Download',

@@ -1,0 +1,246 @@
+---
+interface GuideCopy {
+	title: string;
+	steps: [string, string, string];
+	close: string;
+}
+
+const copyByLang: Record<string, GuideCopy> = {
+	en: {
+		title: 'Downloading ScrollShot for Mac (Free Forever)',
+		steps: [
+			'Open ScrollShot.dmg and drag the app to Applications',
+			'Grant Screen Recording permission when prompted',
+			'Start scroll capture, scroll steadily, then export PNG',
+		],
+		close: 'Dismiss download guide',
+	},
+	zh: {
+		title: '正在下载 ScrollShot Mac 版（永久免费）',
+		steps: [
+			'打开 ScrollShot.dmg，将应用拖入「应用程序」文件夹',
+			'首次打开时按提示授予「屏幕录制」权限',
+			'触发滚动截图，匀速滚动页面后即可导出长图',
+		],
+		close: '关闭下载引导',
+	},
+	'zh-Hant': {
+		title: '正在下載 ScrollShot Mac 版（永久免費）',
+		steps: [
+			'打開 ScrollShot.dmg，將應用程式拖進「應用程式」資料夾',
+			'首次開啟時依提示授予「螢幕錄製」權限',
+			'觸發捲動截圖，穩定捲動頁面後即可匯出長圖',
+		],
+		close: '關閉下載引導',
+	},
+	ja: {
+		title: 'ScrollShot Mac 版をダウンロード中（永久無料）',
+		steps: [
+			'ScrollShot.dmg を開き、アプリケーションへドラッグ',
+			'初回起動時に「画面収録」の権限を許可',
+			'スクロール撮影を開始してスクロールし、PNGで書き出し',
+		],
+		close: 'ガイドを閉じる',
+	},
+	ko: {
+		title: 'ScrollShot Mac 다운로드 중 (영구 무료)',
+		steps: [
+			'ScrollShot.dmg를 열고 응용 프로그램 폴더로 드래그',
+			'첫 실행 시 화면 기록 권한 허용',
+			'스크롤 캡처 시작 후 스크롤하여 PNG로 내보내기',
+		],
+		close: '가이드 닫기',
+	},
+	de: {
+		title: 'ScrollShot für Mac wird geladen (dauerhaft kostenlos)',
+		steps: [
+			'ScrollShot.dmg öffnen und die App in „Programme“ ziehen',
+			'Berechtigung zur Bildschirmaufnahme erteilen',
+			'Scroll-Capture starten, gleichmäßig scrollen und als PNG exportieren',
+		],
+		close: 'Hinweis schließen',
+	},
+	fr: {
+		title: 'Téléchargement de ScrollShot pour Mac (gratuit à vie)',
+		steps: [
+			'Ouvrez ScrollShot.dmg et glissez l’app dans Applications',
+			'Autorisez l’enregistrement de l’écran lors de la demande',
+			'Lancez la capture défilante, faites défiler et exportez en PNG',
+		],
+		close: 'Fermer le guide',
+	},
+	es: {
+		title: 'Descargando ScrollShot para Mac (gratis para siempre)',
+		steps: [
+			'Abre ScrollShot.dmg y arrastra la app a Aplicaciones',
+			'Concede permiso de grabación de pantalla al abrirla',
+			'Inicia la captura con desplazamiento, desplaza y exporta en PNG',
+		],
+		close: 'Cerrar guía',
+	},
+	'pt-BR': {
+		title: 'Baixando ScrollShot para Mac (grátis para sempre)',
+		steps: [
+			'Abra ScrollShot.dmg e arraste o app para Aplicativos',
+			'Conceda permissão de Gravação de Tela quando solicitado',
+			'Inicie a captura de rolagem, role suavemente e exporte em PNG',
+		],
+		close: 'Fechar guia',
+	},
+	it: {
+		title: 'Download di ScrollShot per Mac (gratis per sempre)',
+		steps: [
+			'Apri ScrollShot.dmg e trascina l’app in Applicazioni',
+			'Consenti il permesso di registrazione schermo',
+			'Avvia lo scroll capture, scorri la pagina ed esporta in PNG',
+		],
+		close: 'Chiudi guida',
+	},
+	vi: {
+		title: 'Đang tải ScrollShot cho Mac (miễn phí vĩnh viễn)',
+		steps: [
+			'Mở ScrollShot.dmg và kéo ứng dụng vào Applications',
+			'Cấp quyền Ghi màn hình khi hệ thống yêu cầu',
+			'Bắt đầu chụp cuộn, cuộn đều trang rồi xuất ảnh PNG',
+		],
+		close: 'Đóng hướng dẫn',
+	},
+	nl: {
+		title: 'ScrollShot voor Mac downloaden (blijvend gratis)',
+		steps: [
+			'Open ScrollShot.dmg en sleep de app naar Programma’s',
+			'Geef toestemming voor schermopname wanneer gevraagd',
+			'Start scroll-capture, scroll rustig en exporteer als PNG',
+		],
+		close: 'Melding sluiten',
+	},
+	ar: {
+		title: 'جارٍ تنزيل ScrollShot لنظام Mac (مجاني للأبد)',
+		steps: [
+			'افتح ScrollShot.dmg واسحب التطبيق إلى مجلد Applications',
+			'امنح إذن تسجيل الشاشة عند الطلب',
+			'ابدأ التقاط التمرير، مرّر بثبات ثم صدّر الصورة بصيغة PNG',
+		],
+		close: 'إغلاق الدليل',
+	},
+	pl: {
+		title: 'Pobieranie ScrollShot na Mac (darmowy na zawsze)',
+		steps: [
+			'Otwórz ScrollShot.dmg i przeciągnij aplikację do Aplikacji',
+			'Nadaj uprawnienie nagrywania ekranu po uruchomieniu',
+			'Uruchom zrzut przewijania, przewiń stronę i wyeksportuj PNG',
+		],
+		close: 'Zamknij wskazówkę',
+	},
+	th: {
+		title: 'กำลังดาวน์โหลด ScrollShot สำหรับ Mac (ฟรีตลอดไป)',
+		steps: [
+			'เปิดไฟล์ ScrollShot.dmg แล้วลากแอปไปที่โฟลเดอร์ Applications',
+			'อนุญาตสิทธิ์การบันทึกหน้าจอเมื่อระบบแจ้งเตือน',
+			'เริ่มจับภาพแบบเลื่อน เลื่อนหน้าจอช้าๆ แล้วส่งออกเป็น PNG',
+		],
+		close: 'ปิดคำแนะนำ',
+	},
+};
+
+const lang = Astro.props.lang || 'en';
+const copy = copyByLang[lang] ?? copyByLang[lang.split('-')[0]] ?? copyByLang.en;
+---
+
+<aside id="mac-dl-guide" class="mac-dl-guide" role="status" aria-live="polite" hidden>
+	<div class="mac-dl-guide-head">
+		<strong>{copy.title}</strong>
+		<button type="button" class="mac-dl-guide-close" aria-label={copy.close}>×</button>
+	</div>
+	<ol class="mac-dl-guide-steps">
+		{copy.steps.map((step) => <li>{step}</li>)}
+	</ol>
+</aside>
+
+<style>
+	.mac-dl-guide {
+		position: fixed;
+		right: 20px;
+		bottom: 20px;
+		z-index: 9999;
+		width: min(360px, calc(100vw - 32px));
+		padding: 16px 18px;
+		border-radius: 16px;
+		border: 1px solid rgba(134, 211, 162, 0.35);
+		background: rgba(16, 20, 18, 0.96);
+		color: #f6f4ee;
+		box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+		backdrop-filter: blur(12px);
+		font-size: 13.5px;
+		line-height: 1.5;
+	}
+
+	.mac-dl-guide-head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 10px;
+	}
+
+	.mac-dl-guide-head strong {
+		color: #86d3a2;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.mac-dl-guide-close {
+		border: 0;
+		background: transparent;
+		color: rgba(246, 244, 238, 0.7);
+		font-size: 20px;
+		line-height: 1;
+		padding: 0 2px;
+		cursor: pointer;
+	}
+
+	.mac-dl-guide-close:hover {
+		color: #fff;
+	}
+
+	.mac-dl-guide-steps {
+		margin: 0;
+		padding-inline-start: 18px;
+		display: grid;
+		gap: 6px;
+		color: rgba(246, 244, 238, 0.88);
+	}
+
+	@media (max-width: 640px) {
+		.mac-dl-guide {
+			right: 16px;
+			bottom: 16px;
+		}
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		const guide = document.getElementById('mac-dl-guide');
+		if (!guide) return;
+		const closeBtn = guide.querySelector('.mac-dl-guide-close');
+		let hideTimer;
+
+		const hide = () => {
+			window.clearTimeout(hideTimer);
+			guide.hidden = true;
+		};
+
+		const show = () => {
+			window.clearTimeout(hideTimer);
+			guide.hidden = false;
+			hideTimer = window.setTimeout(hide, 25000);
+		};
+
+		window.addEventListener('scrollshot:mac-download', show);
+		closeBtn?.addEventListener('click', hide);
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !guide.hidden) hide();
+		});
+	})();
+</script>

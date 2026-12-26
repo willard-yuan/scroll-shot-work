@@ -37,7 +37,7 @@ export const nlHomeLocale = {
 		text:
 			'Stop met het maken, sorteren en bijsnijden van tientallen screenshots. Voor chats, webpagina’s, app-schermen en documenten haalt ScrollShot frames uit een opname, verwijdert duplicaten, vindt overlappende stukken en zet alles om in één nette lange afbeelding.',
 		primaryCta: 'Download voor iOS',
-		secondaryCta: 'Gratis proberen op Mac',
+		secondaryCta: 'Gratis downloaden voor Mac',
 		secondaryCtaHref: 'https://mac.scrollshot.work/ScrollShot.dmg',
 		secondaryCtaApple: true,
 		videoAria: 'Engelstalige ScrollShot-videodemonstratie openen',
@@ -74,7 +74,7 @@ export const nlHomeLocale = {
 		pricing: {
 			kicker: 'Prijzen',
 			title: 'Eenvoudige, transparante prijzen',
-			description: 'Mac is gratis te gebruiken. Pro ontgrendelt automatisch samenvoegen op basis van opnames, videobewerking, alle thema’s en toekomstige geavanceerde functies.',
+			description: 'ScrollShot voor Mac is blijvend gratis — geen proefperiode, geen account en geen licentiesleutel. iPhone Pro ontgrendelt automatisch samenvoegen uit opnames, video samenvoegen, alle thema’s en toekomstige geavanceerde functies.',
 		},
 		faq: {
 			kicker: 'FAQ',
@@ -202,7 +202,7 @@ export const nlHomeLocale = {
 		{
 			name: 'iPhone',
 			price: 'Pro',
-			subtitle: 'Leg een hele pagina vast in één toetsaanslag',
+			subtitle: 'Automatisch samenvoegen vanuit iPhone-schermopnames',
 			features: [
 				'Ontgrendel de snelste automatische workflow',
 				'Automatisch samenvoegen vanuit opnames',
@@ -220,22 +220,23 @@ export const nlHomeLocale = {
 		{
 			name: 'Mac',
 			price: 'Gratis',
-			subtitle: 'Leg een hele pagina vast in één toetsaanslag',
+			isFree: true,
+			subtitle: 'Blijvend gratis op macOS · Geen account nodig',
 			features: [
 				'Auto-lijmen scroll-capture — tot 30.000 px',
 				'OCR + vertaling naar 30+ talen, ter plekke',
 				'19+ annotatietools, allemaal native',
 				'Neem video op en bewerk zonder de app te verlaten',
 			],
-			badge: 'Gratis proefversie',
+			badge: 'Blijvend gratis',
 			button: {
-				label: 'Download gratis proefversie',
+				label: 'Gratis downloaden voor Mac',
 				href: 'https://mac.scrollshot.work/ScrollShot.dmg',
 				style: 'dark',
 			},
 		},
 	],
-	pricingNote: 'Exacte Pro-prijzen, abonnement of lifetime-aankoopopties staan in de App Store. Je kunt beginnen met gratis handmatig samenvoegen voordat je upgradet.',
+	pricingNote: 'ScrollShot voor Mac is permanent gratis zonder tijdslimiet. Exacte iPhone Pro-prijzen, abonnement of lifetime-aankoopopties staan in de App Store, en je kunt eerst starten met gratis handmatig samenvoegen.',
 	pricingButtonLabel: 'Krijg ScrollShot',
 	faqs: [
 		['Hoe verschilt ScrollShot van systeemscreenshots?', 'Systeemscreenshots leggen het huidige scherm vast. ScrollShot is ontworpen voor scrollende content: het zet een opname of meerdere screenshots om in één lange afbeelding met fijnafstemming, scrollbalk-opruiming en PDF-delEN.'],
@@ -252,6 +253,7 @@ export const nlHomeLocale = {
 		['Welke talen worden ondersteund?', 'De app bevat meertalige instellingen, waaronder Engels, Chinees, Japans, Koreaans, Duits, Frans, Spaans en meer.'],
 		['Wordt Android ondersteund?', 'Deze website toont de iOS-versie en belooft geen Android-ondersteuning.'],
 		['Waar kan ik het downloaden?', 'Gebruik de installatieknoppen op deze pagina om ScrollShot in de App Store te openen.'],
+		['Is ScrollShot voor Mac blijvend gratis?', 'Ja. ScrollShot voor Mac is volledig gratis te downloaden en te gebruiken zonder proefperiode, zonder account en zonder licentiesleutel.'],
 	],
 	finalCta: {
 		kicker: 'Download',
