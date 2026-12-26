@@ -23,6 +23,7 @@ import MacDownloadGuide from './MacDownloadGuide.astro';
 		};
 
 		const pageType = () => {
+			if (document.querySelector('.mac-page')) return 'mac_landing';
 			if (document.querySelector('.stitch-app')) return 'stitch';
 			if (document.querySelector('.blog-post')) return 'blog_post';
 			if (document.querySelector('.blog-index-page')) return 'blog_index';

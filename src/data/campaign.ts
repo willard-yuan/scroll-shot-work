@@ -22,6 +22,7 @@ export function pageCampaign(path: string, lang: string, articleKey?: string) {
 		? 'blog_' + (articleIds[articleKey] ?? shortId(articleKey))
 		: route.endsWith('/blog') ? 'blogindex'
 		: route === '/stitch' ? 'stitch'
+		: route === '/scrollshot-mac' ? 'mac'
 		: !route || route === '/' + locale || route === '/' + code ? 'home'
 		: 'page_' + shortId(route);
 	return `web_${section}_${code}`;

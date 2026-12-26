@@ -13,6 +13,7 @@
 		const locale = () => document.documentElement.lang || 'unknown';
 
 		const pageType = () => {
+			if (document.querySelector('.mac-page')) return 'mac_landing';
 			if (document.querySelector('.blog-post')) return 'blog_post';
 			if (document.querySelector('.blog-index-page')) return 'blog_index';
 			if (document.querySelector('.hero')) return 'home';

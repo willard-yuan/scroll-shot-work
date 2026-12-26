@@ -29,6 +29,7 @@ export const enHomeLocale = {
 		{ href: '#reviews', label: 'Reviews' },
 		{ href: '#pricing', label: 'Pricing' },
 		{ href: '#faq', label: 'FAQ' },
+		{ href: '/scrollshot-mac/', label: 'Mac' },
 		{ href: 'blog/', label: 'Blog' },
 	],
 	hero: {

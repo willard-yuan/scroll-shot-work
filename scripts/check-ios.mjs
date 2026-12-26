@@ -71,6 +71,7 @@ for (const file of readdirSync(dir, { recursive: true })) {
 	assert(links.length && html.includes('id="ios-qr"'), file);
 	const ct = body['data-campaign'];
 	const section = parts.length === 1 ? 'home' : parts[0] === 'stitch' ? 'stitch'
+		: parts[0] === 'scrollshot-mac' ? 'mac'
 		: parts.length === 2 ? 'blogindex' : articleSection(parts[1]);
 	assert.match(ct, new RegExp('^web_' + section + '_' + code + '$'), file);
 	assert(!campaigns.has(ct), 'Duplicate campaign ' + ct);

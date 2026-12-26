@@ -1,0 +1,243 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/home/SiteNav.astro';
+import FaqSection from '../components/home/FaqSection.astro';
+import SiteFooter from '../components/home/SiteFooter.astro';
+import { homeLocales } from '../data/home';
+import { enMacPage, buildMacJsonLd } from '../data/mac/en';
+import '../styles/home.css';
+import '../styles/mac.css';
+
+const home = homeLocales.en;
+const page = enMacPage;
+---
+
+<Layout
+	title={page.meta.title}
+	description={page.meta.description}
+	canonical={page.canonical}
+	image={page.meta.image}
+	imageAlt={page.meta.imageAlt}
+	lang={page.lang}
+	ogLocale={page.ogLocale}
+	jsonLd={buildMacJsonLd()}
+>
+	<div class="site-shell mac-page">
+		<SiteNav
+			icon={home.assets.appIcon}
+			links={page.navLinks}
+			appStoreUrl={page.downloadUrl}
+			brandHref="/"
+			labels={{ ...home.navLabels, install: 'Download Free' }}
+		/>
+
+		<main>
+			<section class="mac-hero" id="top">
+				<div class="mac-hero-badge">
+					<span class="mac-hero-dot" aria-hidden="true"></span>
+					<span>{page.hero.badge}</span>
+				</div>
+				<h1>{page.hero.title}</h1>
+				<p class="mac-hero-subtitle">{page.hero.subtitle}</p>
+
+				<div class="mac-hero-actions">
+					<a
+						class="button button-light button-lg"
+						href={page.downloadUrl}
+						data-download-placement="hero"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<span class="apple-mark" aria-hidden="true">
+							<svg viewBox="0 0 384 512" aria-hidden="true">
+								<path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+							</svg>
+						</span>
+						{page.hero.primaryCta}
+					</a>
+					<a class="button button-ghost button-lg" href={page.hero.secondaryHref}>
+						{page.hero.secondaryCta} ↓
+					</a>
+				</div>
+
+				<ul class="mac-trust-strip" aria-label="ScrollShot for Mac highlights">
+					{page.hero.trustItems.map((item) => (
+						<li class:list={[item.accent && 'is-accent']}>{item.label}</li>
+					))}
+				</ul>
+
+				<div class="mac-stage mac-hero-stage">
+					<img
+						src={page.hero.image}
+						alt={page.hero.imageAlt}
+						width="2880"
+						height="1800"
+						loading="eager"
+						fetchpriority="high"
+						decoding="async"
+					/>
+				</div>
+			</section>
+
+			<section class="mac-quickstart" aria-label="Quick start steps">
+				<p class="mac-quickstart-kicker">{page.quickStart.kicker}</p>
+				<div class="mac-quickstart-grid">
+					{page.quickStart.steps.map((step) => (
+						<article class="mac-step-card">
+							<span class="mac-step-num">{step.number}</span>
+							<h3>{step.title}</h3>
+							<p>{step.text}</p>
+						</article>
+					))}
+				</div>
+			</section>
+
+			{page.showcases.map((item) => (
+				<section
+					id={item.id}
+					class:list={['mac-showcase', item.surface === 'spotlight' && 'mac-showcase--spotlight']}
+				>
+					<div class="mac-showcase-inner">
+						<div class="mac-showcase-head">
+							<div>
+								<p class:list={['mac-kicker', `mac-kicker--${item.kickerTone}`]}>
+									<span>{item.index}</span>
+									<span aria-hidden="true">·</span>
+									<span>{item.kicker}</span>
+								</p>
+								<h2>{item.title}</h2>
+							</div>
+							<div class="mac-showcase-copy">
+								<p>{item.description}</p>
+								<ul class="mac-chips">
+									{item.chips.map((chip) => (
+										<li>{chip}</li>
+									))}
+								</ul>
+							</div>
+						</div>
+
+						<div class="mac-stage">
+							<img
+								src={item.image}
+								alt={item.imageAlt}
+								width="2880"
+								height="1800"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+
+						{item.specs && (
+							<div class="mac-specs-grid">
+								{item.specs.map((spec) => (
+									<article class="mac-spec-item">
+										<h3>{spec.title}</h3>
+										<p>{spec.text}</p>
+									</article>
+								))}
+							</div>
+						)}
+
+						{item.splitCards && (
+							<div class="mac-split-cards">
+								{item.splitCards.map((card) => (
+									<article class:list={['mac-split-card', `mac-split-card--${card.tone}`]}>
+										<h3>{card.title}</h3>
+										<p>{card.text}</p>
+									</article>
+								))}
+							</div>
+						)}
+					</div>
+				</section>
+			))}
+
+			<section class="mac-compare" id="compare">
+				<div class="mac-compare-head">
+					<p class="mac-kicker mac-kicker--mint">{page.comparison.kicker}</p>
+					<h2>{page.comparison.title}</h2>
+					<p>{page.comparison.description}</p>
+				</div>
+
+				<div class="mac-table-wrap">
+					<table class="mac-table">
+						<thead>
+							<tr>
+								<th scope="col">Capability</th>
+								{page.comparison.columns.map((col, idx) => (
+									<th scope="col" class:list={[idx === 0 && 'is-scrollshot']}>
+										<div>{col}</div>
+										{idx === 0 && <span class="mac-table-badge">Free Forever</span>}
+									</th>
+								))}
+							</tr>
+						</thead>
+						<tbody>
+							{page.comparison.rows.map((row) => (
+								<tr>
+									<th scope="row">{row.label}</th>
+									{row.values.map((val, idx) => (
+										<td class:list={[idx === 0 && 'is-scrollshot']}>{val}</td>
+									))}
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<FaqSection heading={page.faqHeading} faqs={page.faqs} />
+
+			<section class="mac-final-wrap" aria-label="Download ScrollShot for Mac">
+				<div class="mac-final-card">
+					<div>
+						<p class="eyebrow gold">{page.finalCta.kicker}</p>
+						<h2>{page.finalCta.title}</h2>
+						<p>{page.finalCta.description}</p>
+					</div>
+					<a
+						class="button button-light button-lg"
+						href={page.downloadUrl}
+						data-download-placement="final_cta"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<span class="apple-mark" aria-hidden="true">
+							<svg viewBox="0 0 384 512" aria-hidden="true">
+								<path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+							</svg>
+						</span>
+						{page.finalCta.buttonLabel}
+					</a>
+				</div>
+			</section>
+
+			<section class="mac-cross-grid" aria-label="Other ScrollShot platforms">
+				{page.crossPlatform.map((item) => (
+					<a class="mac-cross-card" href={item.href}>
+						<div>
+							<span>{item.kicker}</span>
+							<h3>{item.title}</h3>
+							<p>{item.text}</p>
+						</div>
+						<strong class="mac-cross-link">{item.cta} →</strong>
+					</a>
+				))}
+			</section>
+		</main>
+
+		<SiteFooter
+			icon={home.assets.appIcon}
+			appStoreUrl={home.appStoreUrl}
+			video={home.assets.video}
+			homeHref="/"
+			brandHref="/"
+			legalLinks={home.legalLinks}
+			content={home.footer}
+			showBadge={true}
+			showCodeMarketBadge={true}
+			showPeerPushBadge={true}
+		/>
+	</div>
+</Layout>
