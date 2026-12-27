@@ -29,6 +29,7 @@ export const zhHomeLocale = {
 		{ href: '#reviews', label: '用户评价' },
 		{ href: '#pricing', label: '价格' },
 		{ href: '#faq', label: '常见问题' },
+		{ href: '/zh/scrollshot-mac/', label: 'Mac 版' },
 		{ href: 'blog/', label: '博客' },
 	],
 	hero: {
@@ -39,7 +40,7 @@ export const zhHomeLocale = {
 			'无需一张张截图、手动排序和反复裁剪。保存聊天记录、网页、App 页面和文档时，ScrollShot 会自动抽帧、去重、匹配并拼成一张清晰长图。',
 		primaryCta: 'iOS 版下载',
 		secondaryCta: '免费下载 Mac 版',
-		secondaryCtaHref: 'https://mac.scrollshot.work/ScrollShot.dmg',
+		secondaryCtaHref: '/zh/scrollshot-mac/',
 		secondaryCtaApple: true,
 		videoAria: '打开 ScrollShot 中文视频演示',
 		videoLabel: 'ScrollShot 中文视频演示',

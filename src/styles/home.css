@@ -591,6 +591,12 @@
 	letter-spacing: 0.2px;
 }
 
+:lang(zh-CN) .hero-actions .button,
+:lang(zh-Hant) .hero-actions .button {
+	font-family: var(--sans);
+	font-weight: 600;
+}
+
 .hero-actions .button-lg {
 	min-width: 0;
 	min-height: 56px;

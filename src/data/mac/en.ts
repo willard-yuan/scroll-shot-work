@@ -2,6 +2,12 @@ import { site } from '../home/shared';
 
 export const macDownloadUrl = 'https://mac.scrollshot.work/ScrollShot.dmg';
 
+export const macAlternates = [
+	{ lang: 'en', href: `${site.url}scrollshot-mac/` },
+	{ lang: 'zh-CN', href: `${site.url}zh/scrollshot-mac/` },
+	{ lang: 'x-default', href: `${site.url}scrollshot-mac/` },
+];
+
 export interface MacFeatureShowcase {
 	id: string;
 	index: string;
@@ -17,16 +23,94 @@ export interface MacFeatureShowcase {
 	splitCards?: Array<{ tone: 'mint' | 'orange'; title: string; text: string }>;
 }
 
-export const enMacPage = {
+export interface MacLandingData {
+	localeKey: 'en' | 'zh';
+	lang: string;
+	ogLocale: string;
+	canonical: string;
+	homeHref: string;
+	downloadUrl: string;
+	lastModified: string;
+	alternateLinks: Array<{ lang: string; href: string }>;
+	navInstallLabel: string;
+	meta: {
+		title: string;
+		description: string;
+		keywords: string[];
+		image: string;
+		imageAlt: string;
+	};
+	navLinks: Array<{ href: string; label: string }>;
+	hero: {
+		badge: string;
+		title: string;
+		subtitle: string;
+		primaryCta: string;
+		secondaryCta: string;
+		secondaryHref: string;
+		trustAria: string;
+		trustItems: Array<{ label: string; accent?: boolean }>;
+		image: string;
+		imageAlt: string;
+	};
+	quickStart: {
+		aria: string;
+		kicker: string;
+		steps: Array<{ number: string; title: string; text: string }>;
+	};
+	showcases: MacFeatureShowcase[];
+	comparison: {
+		kicker: string;
+		title: string;
+		description: string;
+		capabilityHeader: string;
+		highlightBadge: string;
+		columns: string[];
+		rows: Array<{ label: string; values: string[] }>;
+	};
+	faqHeading: {
+		kicker: string;
+		title: string;
+	};
+	faqs: ReadonlyArray<readonly string[]>;
+	finalCta: {
+		aria: string;
+		kicker: string;
+		title: string;
+		description: string;
+		buttonLabel: string;
+	};
+	crossPlatformAria: string;
+	crossPlatform: Array<{
+		kicker: string;
+		title: string;
+		text: string;
+		cta: string;
+		href: string;
+	}>;
+	schema: {
+		appName: string;
+		operatingSystem: string;
+		priceCurrency: string;
+		featureList: string[];
+	};
+}
+
+export const enMacPage: MacLandingData = {
+	localeKey: 'en',
 	lang: 'en',
 	ogLocale: 'en_US',
 	canonical: `${site.url}scrollshot-mac/`,
+	homeHref: '/',
 	downloadUrl: macDownloadUrl,
 	lastModified: '2026-12-26',
+	alternateLinks: macAlternates,
+	navInstallLabel: 'Download Free',
 	meta: {
 		title: 'ScrollShot for Mac — Free Scrolling Screenshot, OCR & Screen Recorder',
 		description:
 			'Capture scrolling screenshots up to 30,000px on macOS, annotate with 19+ native tools, OCR & translate to 30+ languages, auto-redact PII, and record video. Free forever for macOS 12.3+ (Apple Silicon & Intel).',
+		keywords: [],
 		image: `${site.url}mac/en/01-hero.webp`,
 		imageAlt: 'ScrollShot for Mac native screenshot capture and annotation studio',
 	},
@@ -48,6 +132,7 @@ export const enMacPage = {
 		primaryCta: 'Download Free for Mac',
 		secondaryCta: 'Explore features',
 		secondaryHref: '#scroll-capture',
+		trustAria: 'ScrollShot for Mac highlights',
 		trustItems: [
 			{ label: 'Free Forever', accent: true },
 			{ label: 'macOS 12.3+ Universal (Apple Silicon & Intel)' },
@@ -58,6 +143,7 @@ export const enMacPage = {
 		imageAlt: 'ScrollShot for Mac showing 19+ native annotation tools, loupe magnifier, measurements, and pixelate blur',
 	},
 	quickStart: {
+		aria: 'Quick start steps',
 		kicker: 'First export in under a minute',
 		steps: [
 			{
@@ -170,12 +256,14 @@ export const enMacPage = {
 				},
 			],
 		},
-	] satisfies MacFeatureShowcase[],
+	],
 	comparison: {
 		kicker: 'Compare',
 		title: 'Replace three paid Mac utilities with one free native app',
 		description:
 			'Most Mac screenshot workflows force you to combine a browser extension, a paid annotator, and a separate screen recorder. ScrollShot ships the full pipeline for free.',
+		capabilityHeader: 'Capability',
+		highlightBadge: 'Free Forever',
 		columns: ['ScrollShot for Mac', 'CleanShot X', 'Shottr', 'Xnapper', 'GoFullPage'],
 		rows: [
 			{
@@ -239,13 +327,15 @@ export const enMacPage = {
 			'/',
 			'Explore ScrollShot for iPhone',
 		],
-	] as const,
+	],
 	finalCta: {
+		aria: 'Download ScrollShot for Mac',
 		kicker: 'Free Forever · macOS 12.3+ Universal',
 		title: 'Ready for cleaner long screenshots on Mac?',
 		description: 'Download ScrollShot.dmg — Apple Silicon & Intel, zero account setup.',
 		buttonLabel: 'Download Free for Mac',
 	},
+	crossPlatformAria: 'Other ScrollShot platforms',
 	crossPlatform: [
 		{
 			kicker: 'iOS App',
@@ -262,48 +352,54 @@ export const enMacPage = {
 			href: '/stitch/',
 		},
 	],
+	schema: {
+		appName: 'ScrollShot for Mac',
+		operatingSystem: 'macOS 12.3 or later (Apple Silicon & Intel)',
+		priceCurrency: 'USD',
+		featureList: [
+			'Auto-stitched scrolling capture up to 30,000px',
+			'19+ native annotation tools',
+			'Beautify with gradients, padding, and shadows',
+			'On-device Vision OCR and 30+ language translation',
+			'Automatic PII and face redaction',
+			'Native screen recording and timeline editing',
+		],
+	},
 };
 
-export function buildMacJsonLd() {
+export function buildMacJsonLd(page: MacLandingData = enMacPage) {
 	return [
 		{
 			'@context': 'https://schema.org',
 			'@type': 'WebPage',
-			name: enMacPage.meta.title,
-			url: enMacPage.canonical,
-			description: enMacPage.meta.description,
-			inLanguage: 'en',
+			name: page.meta.title,
+			url: page.canonical,
+			description: page.meta.description,
+			inLanguage: page.lang,
 		},
 		{
 			'@context': 'https://schema.org',
 			'@type': 'SoftwareApplication',
-			name: 'ScrollShot for Mac',
+			name: page.schema.appName,
 			applicationCategory: 'UtilitiesApplication',
-			operatingSystem: 'macOS 12.3 or later (Apple Silicon & Intel)',
-			url: enMacPage.canonical,
-			downloadUrl: enMacPage.downloadUrl,
-			image: enMacPage.meta.image,
-			description: enMacPage.meta.description,
-			inLanguage: 'en',
+			operatingSystem: page.schema.operatingSystem,
+			url: page.canonical,
+			downloadUrl: page.downloadUrl,
+			image: page.meta.image,
+			description: page.meta.description,
+			inLanguage: page.lang,
 			offers: {
 				'@type': 'Offer',
 				price: '0',
-				priceCurrency: 'USD',
+				priceCurrency: page.schema.priceCurrency,
 				availability: 'https://schema.org/InStock',
 			},
-			featureList: [
-				'Auto-stitched scrolling capture up to 30,000px',
-				'19+ native annotation tools',
-				'Beautify with gradients, padding, and shadows',
-				'On-device Vision OCR and 30+ language translation',
-				'Automatic PII and face redaction',
-				'Native screen recording and timeline editing',
-			],
+			featureList: page.schema.featureList,
 		},
 		{
 			'@context': 'https://schema.org',
 			'@type': 'FAQPage',
-			mainEntity: enMacPage.faqs.map(([question, answer]) => ({
+			mainEntity: page.faqs.map(([question, answer]) => ({
 				'@type': 'Question',
 				name: question,
 				acceptedAnswer: {

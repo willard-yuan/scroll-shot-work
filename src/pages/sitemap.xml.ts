@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { blogLocales, getBlogPostAlternates, getBlogPosts, type BlogPost } from '../data/blog';
 import { homeLocales } from '../data/home';
+import { macAlternates } from '../data/mac/en';
 
 type AlternateLink = {
 	lang: string;
@@ -64,7 +65,8 @@ const renderUrl = (entry: SitemapEntry) => {
 const allPosts = blogLocaleCodes.flatMap((locale) => getBlogPosts(locale));
 
 const entries: SitemapEntry[] = [
-	{ loc: 'https://scrollshot.work/scrollshot-mac/', lastmod: '2026-12-26', alternates: [] },
+	{ loc: 'https://scrollshot.work/scrollshot-mac/', lastmod: '2026-12-27', alternates: macAlternates },
+	{ loc: 'https://scrollshot.work/zh/scrollshot-mac/', lastmod: '2026-12-27', alternates: macAlternates },
 	{ loc: 'https://scrollshot.work/stitch/', lastmod: '2026-12-17', alternates: [] },
 	...homeLocaleCodes.map((locale) => {
 		const home = homeLocales[locale];
